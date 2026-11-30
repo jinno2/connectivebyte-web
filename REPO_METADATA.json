@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-11-22T23:55:37+00:00",
+  "verified_at": "2026-11-30T00:40:00+00:00",
   "long_term": {
     "summary": "訪問者が内容と選択肢を理解し、自分の意思で学習・購読などの次の行動へ進められる、分かりやすく信頼できる公開サイトを育てる。",
     "source": "ORDER.md",
-    "source_hash": "git-blob:dc379d77ee7217f144ab0223b3a9758d5ed3cc97",
-    "updated_at": "2026-11-23"
+    "source_hash": "git-blob:8d39c5587ba21cb9d14d7266fabfbc1b2603b097",
+    "updated_at": "2026-11-30"
   },
   "short_term": {
-    "summary": "2026-11-23停止時点検は計画維持。次の一手はMS-001: 選択肢一つをキーボード・狭い画面で確認・記録し、node --test 2ファイルを照合。実画面確認は未達。",
+    "summary": "2026-11-30停止時点検は計画維持。次の一手はMS-001: 選択肢一つをキーボード・狭い画面で確認・記録し、node --test 2ファイルを照合。実画面確認は未達。",
     "source": "docs/MILESTONES.md",
-    "source_hash": "git-blob:fb1b2fa06e7cd77afb665a42cbc4c08ae4dca123",
-    "updated_at": "2026-11-23",
+    "source_hash": "git-blob:abd09b8ae84187737b01c9e0263c927b5a44d681",
+    "updated_at": "2026-11-30",
     "status": "in_progress"
   }
 }
