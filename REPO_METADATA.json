@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-12-05T09:45:39Z",
+  "verified_at": "2026-12-05T10:48:02Z",
   "long_term": {
     "summary": "訪問者が内容と選択肢を理解し、自分の意思で学習・購読などの次の行動へ進められる、分かりやすく信頼できる公開サイトを育てる。",
     "source": "ORDER.md",
-    "source_hash": "git-blob:86109afb55106eda58adbf8961549328199927dc",
+    "source_hash": "git-blob:e105f8f2c2592267d9668351ee69d2cd1e4c420d",
     "updated_at": "2026-12-05"
   },
   "short_term": {
-    "summary": "MS-001の基本体験確認。狭い画面でキーボードを使い、関心選択からニュースレターへの到達と模擬した通信失敗時の表示を記録し、関連試験と照合する。画面の受入は未確認。",
+    "summary": "MS-001の基本体験確認。狭い画面でキーボードによる関心選択から購読フォームまでの操作を記録し、ローカル送信を遮断したときの失敗表示と関連試験を確認する。画面の受入は未確認。",
     "source": "docs/MILESTONES.md",
-    "source_hash": "git-blob:f068a49abbd450c4c684d83b1300b072383b01e4",
+    "source_hash": "git-blob:2ffa836932125e4e4e9aaf7ab750af40850e0692",
     "updated_at": "2026-12-05",
     "status": "in_progress"
   }

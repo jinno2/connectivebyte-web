@@ -7,11 +7,11 @@
 ## MS-001: 基本体験の安定
 
 Outcome: 主要な選択から案内先までを、キーボードと狭い画面で確認でき、処理失敗を成功と誤認させない。
-Acceptance: ニュースレターへ案内する選択肢一つをキーボードと狭い画面で操作し、案内先への到達と通信失敗時の表示を記録し、`node --test test/app-behavior.test.js test/server.test.js` が合格する。
-Evidence: pending（対象版の画面確認記録）。
+Acceptance: [評価の手順](../EVAL.md#ms-001-基本体験の安定)に沿い、狭い画面でキーボードによる関心選択から購読フォームまでの操作と、模擬した登録失敗時の表示を記録し、`node --test test/app-behavior.test.js test/server.test.js` が合格する。
+Evidence: pending（対象版のブラウザーでの操作・失敗表示の記録）。
 Status: in_progress
 Dependency: なし。
-Next: [評価の手順](../EVAL.md#ms-001-基本体験の安定)で、準備・画面確認・関連試験を約30分で行う。差異があれば該当する一箇所を記録し、修正後に再確認する。
+Next: 対象版とローカル確認環境を確保し、準備・画面確認・関連試験を約30分で行う。差異があれば該当する一箇所を記録し、修正後に再確認する。
 
 ## MS-002: 内容と導線の整合
 
