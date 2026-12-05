@@ -8,7 +8,7 @@ GitHub Actionsによるイベント駆動。開発確認はローカルCLI。運
 
 ## Schedule（駆動間隔）
 
-[CI](.github/workflows/ci.yml)はpush/PR。[Pages](.github/workflows/deploy_pages.yml)はmaster pushとworkflow_dispatch。正確な条件はworkflowを参照する。
+[CI](.github/workflows/ci.yml)はpushと同じリポジトリからのPRで動く。[Pages](.github/workflows/deploy_pages.yml)はmaster上の配信ファイル変更とworkflow_dispatchで動く。対象ファイルはworkflowの配信ツリーとpush条件を参照する。
 
 ### ローカルcrontab（実測 2026-09-15・2026-10-12再実測で不在）
 
@@ -41,7 +41,7 @@ GitHub Actionsによるイベント駆動。開発確認はローカルCLI。運
 
 ## Status（現在の稼働状態）
 
-Pages jobは同じcheckoutの`npm test`と、組立後の`_site/`の公開検査が成功してからupload・deployへ進む。PDF検査ツールはPages内で導入し、通常CIとローカル環境でも必要。workflowの存在や成功を購読・配信・顧客成果の証明にしない。
+Pages jobは同じcheckoutの`npm test`と、組立後の`_site/`の公開検査が成功してからupload・deployへ進む。CIとPagesのランナーでは、PDF検査に必要なPopplerとqpdfを確認する。購読・配信・顧客成果は、それぞれの運用証拠で判定する。
 
 ## Notes（特記）
 
