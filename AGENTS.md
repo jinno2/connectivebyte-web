@@ -22,6 +22,8 @@
 
 ## 変更フロー
 
+作業の開始・再開・成果受入時は、[計画](ORDER.md)の優先順と依存、[評価](EVAL.md)の判定条件を、対象版の実装・試験・観測の証拠と照合する。
+
 - masterへの直接commit可。**commitしたら即push**(push前に消す運用はこのrepoではしない — publicなので滞留リスクが大きい)。
 - 診断・newsletterの仕様変更は `logic.js`(判定) と `app.js`(UI/送信) が対。`server.js` は本番Workerの検証ロジックの写し — 片方だけ変えない。
 - 計測・登録endpoint (`api.connectivebyte.com`) 自体の変更はこのrepoでは行わない。別管理のIaC経由のみ。
