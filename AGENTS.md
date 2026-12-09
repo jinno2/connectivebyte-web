@@ -45,3 +45,5 @@
 
 - `npm test`(node --test)。公開ガード・イベント同期・診断仕様・共有リンクを含む。
 - 新しい公開ファイルを追加したら特に対処不要 — `git ls-files` ベースで自動的に走査対象になる。
+
+- 共通運用の仕組みへの接続: 共通の配置・形式・profile・skill呼出契約は tas-repository-standard（`registry/standards.yaml`）が所有し、標準の維持と適用は `repository-standard-maintenance` skill に従う。本ファイルはその接続点であり、共通ルールは複製しない。接続は `tools/check_agents_wiring.py` で検証する。
