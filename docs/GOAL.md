@@ -8,10 +8,10 @@
 
 ## Active Goal
 
-- **MS-001 基本体験の安定**（Status: `in_progress`）
-  - 完了条件: [MS-001 の評価手順](../EVAL.md#ms-001-基本体験の安定)に沿い、狭い画面（375 CSS px）でキーボードによる関心選択から購読フォームまでの操作と、ローカル `/api/subscribe` 遮断時の失敗表示を記録し、`node --test test/app-behavior.test.js test/server.test.js` が合格すること。
-  - 期限: 未設定（停止理由 `unknown` の解消とローカル確認環境の確保後に実施）
+- **MS-001 基本体験の安定** — 実行対象: [WP-CBW-001](MILESTONES.md#wp-cbw-001-375px-キーボード導線と登録失敗表示の確認)（Plan ID: `PLAN-CBW-MS-001`、Status: `ready`）。
+  - 成果: 狭い画面で主要なキーボード導線と登録失敗時の案内が期待どおりであることを対象版で確認する。
+  - 完了条件: WorkカードのAcceptanceを満たし、観測と指定テストの証拠を記録する。実際の登録・配信の成功は主張しない。
 
 ## Next Action
 
-1. 対象版とローカル確認環境を確保し、[MS-001 の手順](../EVAL.md#ms-001-基本体験の安定)（準備・操作・失敗確認、約30分）を実施して結果を記録する。
+1. **WP-CBW-001** — [評価手順](../EVAL.md#ms-001-基本体験の安定)を対象commitで実施し、ブラウザー観測と `node --test test/app-behavior.test.js test/server.test.js` の結果をWorkカードに記録する。
