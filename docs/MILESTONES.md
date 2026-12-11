@@ -23,17 +23,11 @@ Evidence: pending（対象版のブラウザーでの操作・失敗表示の記
 Status: in_progress
 Dependency: なし。
 
-### WP-CBW-001 | 375px キーボード導線と登録失敗表示の確認
+### Work WP-CBW-001
 
-Work ID: WP-CBW-001
-Plan Ref: PLAN-CBW-MS-001
 Status: ready
 Task: 対象commitをローカルで起動し、375 CSS pxの新しいブラウザーセッションで [MS-001 の評価手順](../EVAL.md#ms-001-基本体験の安定)を一回実施する。Tab/Enterによる関心選択から購読フォームへの移動と、ローカル `/api/subscribe` の遮断時に出る失敗表示を確認し、指定された2つのNodeテストを実行する。製品コードは変更しない。
-Acceptance: 対象commit・確認日・ブラウザー・実幅、キーボード操作と到達先、遮断したローカルリクエストと表示を、個人情報を含めず記録する。観測が評価手順の期待値に一致し、`node --test test/app-behavior.test.js test/server.test.js` が終了コード0なら受入。差異または環境不足は具体的な観測と解除条件を記録してwaitingとし、合格扱いにしない。
-Evidence: pending（ready設定時点でブラウザー観測は未実施）。結果は既存のTAS実行記録とこのカードの簡潔な受入記録に反映する。
-Dependency: なし。TASの通常dispatch・資源・pause gateが実行を許すこと。
-Owner: Dotは観測と記録のみ。修正が必要な場合は現行Task Packetの範囲内で扱えないコード変更を始めず、差異を引き継ぐ。
-Not needed: MS-001の評価条件が所管により置き換えられた場合、その根拠と影響範囲を記録し、上位の承認済み計画更新に従う。
+Acceptance: 対象commit・確認日・ブラウザー・実幅、キーボード操作と到達先、遮断したローカルリクエストと表示を個人情報なしで記録し、期待値に一致することと `node --test test/app-behavior.test.js test/server.test.js` の終了コード0を確認する。差異または環境不足は具体的な観測と解除条件を記録してwaitingとし、合格扱いにしない。
 
 ## MS-002: 内容と導線の整合
 

@@ -6,7 +6,7 @@
 
 - Plan ID: `PLAN-CBW-MS-001`
 - 対象 Work ID: `WP-CBW-001`
-- Workの目的とAcceptance: [WP-CBW-001](MILESTONES.md#wp-cbw-001-375px-キーボード導線と登録失敗表示の確認)
+- Workの目的とAcceptance: [WP-CBW-001](MILESTONES.md#work-wp-cbw-001)
 - 現在のWork: 狭い画面でキーボード導線と登録失敗表示を観測し、指定済み試験とともに結果を記録する。
 
 ## 固定条件・権限
