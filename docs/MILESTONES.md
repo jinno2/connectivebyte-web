@@ -26,7 +26,7 @@ Dependency: なし。
 ### Work WP-CBW-001
 
 Status: ready
-Task: 対象commitをローカルで起動し、375 CSS pxの新しいブラウザーセッションで [MS-001 の評価手順](../EVAL.md#ms-001-基本体験の安定)を一回実施する。Tab/Enterによる関心選択から購読フォームへの移動と、ローカル `/api/subscribe` の遮断時に出る失敗表示を確認し、指定された2つのNodeテストを実行する。製品コードは変更しない。
+Task: Plan Ref: PLAN-CBW-MS-001。対象commitをローカルで起動し、375 CSS pxの新しいブラウザーセッションで [MS-001 の評価手順](../EVAL.md#ms-001-基本体験の安定)を一回実施する。Tab/Enterによる関心選択から購読フォームへの移動と、ローカル `/api/subscribe` の遮断時に出る失敗表示を確認し、指定された2つのNodeテストを実行する。製品コードは変更しない。
 Acceptance: 対象commit・確認日・ブラウザー・実幅、キーボード操作と到達先、遮断したローカルリクエストと表示を個人情報なしで記録し、期待値に一致することと `node --test test/app-behavior.test.js test/server.test.js` の終了コード0を確認する。差異または環境不足は具体的な観測と解除条件を記録してwaitingとし、合格扱いにしない。
 
 ## MS-002: 内容と導線の整合
