@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-12-05T10:48:02Z",
+  "verified_at": "2026-12-22T21:46:29Z",
   "long_term": {
     "summary": "訪問者が内容と選択肢を理解し、自分の意思で学習・購読などの次の行動へ進められる、分かりやすく信頼できる公開サイトを育てる。",
-    "source": "ORDER.md",
-    "source_hash": "git-blob:e105f8f2c2592267d9668351ee69d2cd1e4c420d",
-    "updated_at": "2026-12-05"
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:5ac779635e4cde9d37d9be88822c00cdb215f7a6",
+    "updated_at": "2026-12-23"
   },
   "short_term": {
-    "summary": "MS-001の基本体験確認。狭い画面でキーボードによる関心選択から購読フォームまでの操作を記録し、ローカル送信を遮断したときの失敗表示と関連試験を確認する。画面の受入は未確認。",
-    "source": "docs/MILESTONES.md",
-    "source_hash": "git-blob:2ffa836932125e4e4e9aaf7ab750af40850e0692",
-    "updated_at": "2026-12-05",
+    "summary": "MS-001のWP-CBW-001がready。狭い画面でのキーボード操作、通信失敗表示、指定試験の受入証拠は未確認。",
+    "source": "ORDER.md",
+    "source_hash": "git-blob:e54bc468e4bdd2dedd5c49434b3cc863559d10f3",
+    "updated_at": "2026-12-23",
     "status": "in_progress"
   }
 }

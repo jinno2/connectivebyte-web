@@ -1,17 +1,17 @@
 # 実行用マイルストーン
 
-長期の目的と段階の正本は[ORDER.md](../ORDER.md)。本書は既存の MS-001〜MS-004 の実行用分解と状態台帳。受入手順と判定は[評価](../EVAL.md)を参照する。
+長期の目的と到達段階は[全体計画](GOAL_LONG_TERM.md)、短期の順序と Plan ID は[ORDER.md](../ORDER.md)が正本。本書は MS-001〜MS-004 の実行状態、Work ID、受入条件の台帳。受入手順と判定は[評価](../EVAL.md)を参照する。
 
 ## 計画ノード
 
 | Plan ID | 計画ノード | Work ID |
 | --- | --- | --- |
-| PLAN-CBW-MS-001 | [MS-001 基本体験の安定](../ORDER.md#優先順と出口条件) | WP-CBW-001 |
-| PLAN-CBW-MS-002 | MS-002 内容と導線の整合 | — |
-| PLAN-CBW-MS-003 | MS-003 同意を尊重した改善 | — |
-| PLAN-CBW-MS-004 | MS-004 継続的な品質改善 | — |
+| PLAN-CBW-MS-001 | [MS-001 基本体験の安定](../ORDER.md#plan-cbw-ms-001) | WP-CBW-001 |
+| PLAN-CBW-MS-002 | [MS-002 内容と導線の整合](../ORDER.md#plan-cbw-ms-002) | — |
+| PLAN-CBW-MS-003 | [MS-003 同意を尊重した改善](../ORDER.md#plan-cbw-ms-003) | — |
+| PLAN-CBW-MS-004 | [MS-004 継続的な品質改善](../ORDER.md#plan-cbw-ms-004) | — |
 
-今回のTask Packetに事業参照IDは含まれない。各段階は既存のrepository purposeに接続し、事業IDや事業定義は推測しない。後続段階の具体的な実行Workは依存が満たされた時点で追加する。
+許可済み事業参照IDは指定されていないため、各段階は既存のリポ目的に接続し、事業IDや事業定義を推測しない。後続段階の具体的な実行Workは依存が満たされた時点で追加する。
 
 ## MS-001: 基本体験の安定
 
@@ -24,7 +24,6 @@ Status: in_progress
 Dependency: なし。
 
 ### Work WP-CBW-001
-
 Status: ready
 Task: Plan Ref: PLAN-CBW-MS-001。対象commitをローカルで起動し、375 CSS pxの新しいブラウザーセッションで [MS-001 の評価手順](../EVAL.md#ms-001-基本体験の安定)を一回実施する。Tab/Enterによる関心選択から購読フォームへの移動と、ローカル `/api/subscribe` の遮断時に出る失敗表示を確認し、指定された2つのNodeテストを実行する。製品コードは変更しない。
 Acceptance: 対象commit・確認日・ブラウザー・実幅、キーボード操作と到達先、遮断したローカルリクエストと表示を個人情報なしで記録し、期待値に一致することと `node --test test/app-behavior.test.js test/server.test.js` の終了コード0を確認する。差異または環境不足は具体的な観測と解除条件を記録してwaitingとし、合格扱いにしない。
@@ -38,7 +37,6 @@ Acceptance: 公開対象の各ページと導線の確認記録を残し、`node
 Evidence: pending
 Status: planned
 Dependency: MS-001 の基本体験確認。
-Next: MS-001 の出口後、具体的な公開対象と対応する導線が特定できるWorkを追加する。
 
 ## MS-003: 同意を尊重した改善
 
@@ -49,7 +47,6 @@ Acceptance: 同意・拒否・撤回の各状態を確認し、`node --test test
 Evidence: pending
 Status: planned
 Dependency: MS-001 の基本体験確認。
-Next: MS-001 の出口後、確認対象の同意状態と記録範囲を一つのWorkに定める。
 
 ## MS-004: 継続的な品質改善
 
@@ -60,4 +57,3 @@ Acceptance: 変更前後の操作条件・観察結果・制約を記録し、�
 Evidence: pending
 Status: planned
 Dependency: MS-001〜MS-003 の受入証拠。
-Next: 先行3項目の出口後、検証可能な改善仮説を一つ選び、前後比較の条件と出口を先に定める。

@@ -2,7 +2,8 @@
 
 ## 正本への参照
 
-- 長期計画: [ORDER.md](../ORDER.md)
+- 長期計画: [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)
+- 短期計画: [ORDER.md](../ORDER.md)
 - 評価手順: [EVAL.md](../EVAL.md)
 - 状態台帳: [docs/MILESTONES.md](MILESTONES.md)
 
