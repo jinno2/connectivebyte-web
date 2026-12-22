@@ -37,3 +37,10 @@ inbox `auto_merge_blocked`「PR #39: CI checks failed and stale-base refresh is 
 - **修復**: 差分10 fileをすべて origin/master (81b6e3e) の正本へ復元。masterがcodex側変更（test追加・source fix）の検証済み厳密上位集合であることをgrep確認済み（master CI green）。
 - **教訓**: .py を変える機械mergeは台帳「現行」行の再実測を挟まないと `artifacts-ledger` guardで確実に検出される。自動merge成果物はfence/重複パターンで検査できる。
 - **Verification**: 修復後 `npm test` 全合格（本commit時点の実行結果はrun報告参照）。PR #39 側は未修復（権限外）— 台帳「現行」を `7c6f75bde905` へ同期し重複block除去、またはPR再上陸が必要。
+
+## 2026-12-23 — 長期計画と短期計画を分離
+
+`docs/GOAL_LONG_TERM.md` を長期計画の正本とし、`ORDER.md` を短期の優先順とPlan IDの正本に整理した。既存の4つのPlan IDと `WP-CBW-001` の受入条件は維持し、GOALのNext ActionとDotの対象Workを同じIDへ接続した。投入時の計画には事業参照IDがないため、リポ目的を維持した。
+
+- **Verification**: 相対リンク、Plan ID/Work ID、GOAL→MILESTONES→DOTの対応、Workカードの形式とUTF-8バイト数を構造確認し、REPO_METADATA.json の両source_hashを実Git blobと照合した。
+- **Unverified**: `tools/check_agents_wiring.py` は投入時commitに存在せず実行できなかった。変更したAGENTS.mdの参照先は構造確認した。

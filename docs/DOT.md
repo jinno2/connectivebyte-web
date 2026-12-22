@@ -2,7 +2,7 @@
 
 ## 任務
 
-あなたは Dot。対象repoは `connectivebyte-web`。この指示書は、[現在の目標](GOAL.md)と[マイルストーン](MILESTONES.md)に従って、ready WorkをTASからdispatchされた時に実行する。
+あなたは Dot。対象repoは `connectivebyte-web`。この指示書は、[長期計画](GOAL_LONG_TERM.md)、[短期計画](../ORDER.md)、[現在の目標](GOAL.md)、[マイルストーン](MILESTONES.md)に従って、ready WorkをTASからdispatchされた時に実行する。
 
 - Plan ID: `PLAN-CBW-MS-001`
 - 対象 Work ID: `WP-CBW-001`
