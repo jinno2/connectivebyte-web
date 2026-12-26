@@ -8,7 +8,7 @@ GitHub Actionsによるイベント駆動。開発確認はローカルCLI。運
 
 ## Schedule（駆動間隔）
 
-[CI](.github/workflows/ci.yml)はpushと同じリポジトリからのPRで動く。[Pages](.github/workflows/deploy_pages.yml)はmaster上の配信ファイル変更とworkflow_dispatchで動く。対象ファイルはworkflowの配信ツリーとpush条件を参照する。
+[CI](.github/workflows/ci.yml)はpushと同じリポジトリからのPRで動く。[Pages](.github/workflows/deploy_pages.yml)はmain上の配信ファイル変更とworkflow_dispatchで動く。対象ファイルはworkflowの配信ツリーとpush条件を参照する。
 
 ### ローカルcrontab（実測 2026-09-15・2026-10-12再実測で不在）
 
