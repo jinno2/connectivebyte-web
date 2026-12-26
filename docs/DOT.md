@@ -55,6 +55,7 @@ LOOP:
 ## 終了条件
 
 - WP-CBW-001のAcceptanceが対象版の証拠で満たされ、必要な更新が既定の配達経路へ渡った場合、Workをdoneとして結果報告する。
+- コードまたは文書を変更した場合は、対象repoに設定されたTAS publish routeで非draft PRを作成し、既存のmerge scopeへhandoffする。即時mergeは指示された場合だけ既存routeで行う。
 - 所有者の停止・任務変更、実行gateの停止、外部依存、必要権限の不足は、それぞれ区別して記録する。未完了をdoneやcompletion promiseとして報告しない。
 - runtimeの強制終了時は、既存TAS実行記録に再開に必要な最小情報を残す。新しい状態台帳を作成せず、終了済みruntimeの再起動や通知を保証しない。
 
