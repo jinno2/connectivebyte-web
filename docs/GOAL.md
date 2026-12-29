@@ -9,10 +9,10 @@
 
 ## Active Goal
 
-- **MS-001 基本体験の安定** — 実行対象: [WP-CBW-001](MILESTONES.md#work-wp-cbw-001)（Plan ID: `PLAN-CBW-MS-001`、Status: `ready`）。
-  - 成果: 狭い画面で主要なキーボード導線と登録失敗時の案内が期待どおりであることを対象版で確認する。
-  - 完了条件: WorkカードのAcceptanceを満たし、観測と指定テストの証拠を記録する。実際の登録・配信の成功は主張しない。
+- **MS-002 内容と導線の整合（Work定義待ち）** — Plan ID: `PLAN-CBW-MS-002`。依存する MS-001 の基本体験確認は 2026-12-29 に受入済み（[MS-001](MILESTONES.md#ms-001-基本体験の安定)）。
+  - 成果: 公開対象のページと案内先を特定し、確認する作業範囲を Work カードとして定義する。
+  - 完了条件: [ORDER.md](../ORDER.md) の PLAN-CBW-MS-002 に従い対象ページ・案内先・提供範囲が特定され、MILESTONES.md に実行Workが定義される。
 
 ## Next Action
 
-Milestone Work: [WP-CBW-001](MILESTONES.md#work-wp-cbw-001)
+[PLAN-CBW-MS-002](../ORDER.md#plan-cbw-ms-002) の公開対象（ページ・リンク・提供範囲）を特定し、Work カードを [MILESTONES.md](MILESTONES.md) へ定義する。MS-003 の確認対象と記録範囲の定義も並行して可能。
