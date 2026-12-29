@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | PLAN-CBW-MS-001 | [MS-001 基本体験の安定](../ORDER.md#plan-cbw-ms-001) | WP-CBW-001 |
 | PLAN-CBW-MS-002 | [MS-002 内容と導線の整合](../ORDER.md#plan-cbw-ms-002) | WP-CBW-002 |
-| PLAN-CBW-MS-003 | [MS-003 同意を尊重した改善](../ORDER.md#plan-cbw-ms-003) | — |
+| PLAN-CBW-MS-003 | [MS-003 同意を尊重した改善](../ORDER.md#plan-cbw-ms-003) | WP-CBW-003 |
 | PLAN-CBW-MS-004 | [MS-004 継続的な品質改善](../ORDER.md#plan-cbw-ms-004) | — |
 
 許可済み事業参照IDは指定されていないため、各段階は既存のリポ目的に接続し、事業IDや事業定義を推測しない。後続段階の具体的な実行Workは依存が満たされた時点で追加する。
@@ -72,7 +72,17 @@ Outcome: 購読・解除と匿名の利用状況を分け、同意なしの取�
 Acceptance: 同意・拒否・撤回の各状態を確認し、`node --test test/events.test.js test/server.test.js test/app-behavior.test.js` が合格する。実際の購読・解除・配信は所管の証拠で個別に判定する。
 Evidence: pending
 Status: planned
-Dependency: MS-001 の基本体験確認 — 2026-12-29 受入済み（確認対象と記録範囲の特定待ち）。
+Dependency: MS-001 の基本体験確認 — 2026-12-29 受入済み。WP-CBW-003 は実行可能。
+
+Plan Ref: PLAN-CBW-MS-003
+
+### Work WP-CBW-003
+
+Status: ready
+
+Task: `npm run serve` で対象commitをローカル起動し、新しいブラウザーセッションでLPの同意状態を一回ずつ確認する。[MS-003 の評価手順](../EVAL.md#ms-003-同意を尊重した改善)に沿って、同意前、匿名解析への同意後、「必須のみ」による拒否、同意後にプライバシー設定から拒否した撤回後を確認する。各状態の `consent` と `events` の保存値、同意UIの表示、発生した同一オリジン `/api/events` の送信有無とイベント項目を記録する。ニュースレターは `#email-consent` の明示選択と同一オリジン `/api/subscribe` の経路が匿名イベントと分離されることを `.invalid` のダミー値で確認し、アドレスや個人情報を記録しない。実際の購読確定・配信、本番API、記事ページの `article_viewed` は対象外とする。対象挙動に差があれば、再現したMS-003範囲の最小修正と同条件の再確認を行う。
+
+Acceptance: 対象commit・確認日・ブラウザー・表示幅を記し、4つの同意状態それぞれについて保存・表示・送信の結果と期待値を個人情報なしで [MS-003 Evidence](#ms-003-同意を尊重した改善) に記録する。メール経路と匿名イベントの分離も観測で確認する。`node --test test/events.test.js test/server.test.js test/app-behavior.test.js` が終了コード0で合格すること。実測できない項目や差異は未確認または不合格として解除条件とともに記録し、合格扱いにしない。
 
 ## MS-004: 継続的な品質改善
 
