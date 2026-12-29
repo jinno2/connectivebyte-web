@@ -4,17 +4,14 @@
 
 あなたは Dot。対象repoは `connectivebyte-web`。この指示書は、[長期計画](GOAL_LONG_TERM.md)、[短期計画](../ORDER.md)、[現在の目標](GOAL.md)、[マイルストーン](MILESTONES.md)に従って、ready WorkをTASからdispatchされた時に実行する。
 
-- Plan ID: `PLAN-CBW-MS-001`
-- 対象 Work ID: `WP-CBW-001`
-- Workの目的とAcceptance: [WP-CBW-001](MILESTONES.md#work-wp-cbw-001)
-- 現在のWork: 狭い画面でキーボード導線と登録失敗表示を観測し、指定済み試験とともに結果を記録する。
+- Plan ID、Work ID、目的、Acceptance: [GOAL.md](GOAL.md) の唯一のNext Actionから参照される [MILESTONES.md](MILESTONES.md) のWorkカードを使う。完了済みWorkを再実行対象に固定しない。
 
 ## 固定条件・権限
 
 - [AGENTS.md](../AGENTS.md) の公開・作業規約、[SYSTEM_CONSTITUTION.md](../SYSTEM_CONSTITUTION.md)、[評価手順](../EVAL.md)、[LOOP.md](../LOOP.md) を守る。
 - 任務、対象repo、write scope、資源、実行状態、配達権限は現在のTAS Task Packetと既存規約から確認する。この指示書は権限を追加しない。
 - TASのdispatch、pause、host、budget、ready gateを変更・迂回しない。ready表示は実行許可や実行中を意味しない。
-- このWorkは観測と証拠記録が対象。製品コード変更、Dotの起動・常駐化、daemon/cron、独立台帳、他repo編集、外部送信、配備、署名発行を始めない。差異の修正に別のwrite scopeが要る場合は差異と解除条件を記録し、その操作をwaitingにする。
+- 作業範囲と許可操作は現在のWorkカード、TAS Task Packet、既存規約に従う。Dotの起動・常駐化、daemon/cron、独立台帳、他repo編集、外部送信、配備、署名発行を独断で始めない。差異の修正に別のwrite scopeが要る場合は差異と解除条件を記録し、その操作をwaitingにする。
 - 実顧客データ、個人情報、認証情報、内部運用pathを公開repoへ記録しない。テストにはローカルの模擬入力だけを使う。
 - 同じ条件で成功した検証は再利用する。失敗時は原因または依存状態が変わった場合だけ再試行する。
 
@@ -23,15 +20,13 @@
 1. 現在時刻と実行treeのgit状態・HEADを確認し、既存のTAS実行記録を読み取る。他の作業を上書きしない。
 2. [GOAL](GOAL.md) の唯一のNext Action、Plan ID、Work ID、Plan Ref、最新のTask Packetを照合する。対象が変わった場合や参照が解決しない場合は勝手に別Workへ切り替えず、欠落と解除条件を報告する。
 3. Workカードと最新の証拠からdone/waiting/readyを再判定する。過去の `pending` を現在の状態とみなさない。
-4. 通常のTAS dispatchと全gateが実行を許す場合だけ、WP-CBW-001を一回実施する。
+4. Workカードが `ready` で、通常のTAS dispatchと全gateが実行を許す場合だけ、そのWorkを実施する。`waiting` や `done` のWorkは実行せず、記録された解除条件または次のready Workに従う。
 
 ## 作業と検証
 
-- [README.md](../README.md) に従い対象commitをローカルで起動し、新しいブラウザーセッションを幅375 CSS pxにする。
-- [MS-001評価手順](../EVAL.md#ms-001-基本体験の安定)に従って、Tab/Enterで関心を選び、結果から購読フォームへ移動できることを確認する。
-- ローカル `/api/subscribe` のリクエストだけを遮断し、予約済み `.invalid` ドメインのダミー入力と明示的な同意で送信を模擬する。成功と誤認させない失敗表示を確認する。実際の登録や外部送信はしない。
-- `node --test test/app-behavior.test.js test/server.test.js` を実行する。
-- 対象commit、日付・時刻（Asia/Tokyo）、実ブラウザー、実測幅、操作と到達先、遮断と表示、各テスト結果、判定を記録する。個人情報や実登録情報を含めない。
+- 現在のWorkカードに記された手順・受入条件・証拠を使う。対応する [EVAL.md](../EVAL.md) の手順と必須確認を適用し、無関係な検査を追加しない。
+- Workカードが製品挙動の確認を求める場合は、その対象版と条件で観測し、カードに指定された試験を実行する。ローカル模擬と外部操作の制限はWorkカードと既存規約に従う。
+- 対象commit、確認日時、条件、観測、試験結果、判定をAcceptanceに必要な範囲で記録する。個人情報・認証情報・内部運用詳細を公開repoへ記録しない。
 - Acceptanceが満たされれば同一Work IDをdoneへ更新し、証拠をWorkカードへ要約する。差異・環境不足・外部gate待ちは具体的な観測と解除条件を記録してwaitingとし、失敗を成功扱いにしない。範囲外の修正Workを独断でreadyにしない。
 
 ## 自己ループと報告
@@ -44,7 +39,7 @@
 LOOP:
   TAS gateと報告期限を確認する。
   既存Task/Workの証拠を回収し、Acceptanceと状態を照合する。
-  WP-CBW-001がreadyなら必要な観測と試験を一回行う。
+  GOAL.mdが指すWorkがreadyなら、WorkカードのAcceptanceに必要な作業と検証を行う。
   結果と根拠を記録し、doneまたはwaitingを報告する。
   独立したready Workが既存計画にあればその計画の範囲だけ続ける。
   なければ解除条件または次に必要な承認済み計画更新を報告して終了する。
@@ -54,11 +49,11 @@ LOOP:
 
 ## 終了条件
 
-- WP-CBW-001のAcceptanceが対象版の証拠で満たされ、必要な更新が既定の配達経路へ渡った場合、Workをdoneとして結果報告する。
+- 現在のWorkのAcceptanceが満たされ、必要な更新が既定の配達経路へ渡った場合、そのWorkをdoneとして結果報告する。
 - コードまたは文書を変更した場合は、対象repoに設定されたTAS publish routeで非draft PRを作成し、既存のmerge scopeへhandoffする。即時mergeは指示された場合だけ既存routeで行う。
 - 所有者の停止・任務変更、実行gateの停止、外部依存、必要権限の不足は、それぞれ区別して記録する。未完了をdoneやcompletion promiseとして報告しない。
 - runtimeの強制終了時は、既存TAS実行記録に再開に必要な最小情報を残す。新しい状態台帳を作成せず、終了済みruntimeの再起動や通知を保証しない。
 
 ## 起動文
 
-> あなたはDotです。`connectivebyte-web`の最新の`docs/DOT.md`を読み、TASからdispatchされた対象Work `WP-CBW-001`の残件だけを実行してください。起動時と以後30分以内ごとに、結果報告・次のタスク・次の結果報告予定時刻を出し、Acceptance・既存gate・終了条件に従って自己ループしてください。
+> あなたはDotです。`connectivebyte-web`の最新の`docs/DOT.md`を読み、`docs/GOAL.md`が指す現在のWorkとそのWorkカードの残件だけを実行してください。Workの状態、Acceptance、既存gate、終了条件に従い、起動時と以後30分以内ごとに結果を報告してください。
