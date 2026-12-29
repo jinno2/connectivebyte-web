@@ -870,3 +870,22 @@ test("ヘッダーナビのアンカー起動時に着地セクションへフ�
     assert.equal(focusCount, expectedFocus, `header nav href=${href} focuses section ${expectedFocus} time(s)`);
   }
 });
+
+test("ブランドリンク起動時に着地セクションへフォーカスを移す", async () => {
+  // ヘッダー/フッターのブランドリンク (#top) は着地heroセクション (tabindex="-1"]) へ
+  // フォーカスする。既定のアンカー移動ではフォーカスがBODYへ落ちるため (WP-CBW-008)。
+  for (const label of ["header-brand", "footer-brand"]) {
+    let focusCount = 0;
+    const hero = { focus() { focusCount += 1; } };
+    const brandLink = { getAttribute(name) { return name === "href" ? "#top" : null; } };
+    const { documentListeners } = setup({ elements: { "#top": hero } });
+    await loadApp(`brand-link-focus-${label}`);
+    const target = {
+      closest(selector) { return selector === 'a.brand[href="#top"]' ? brandLink : null; }
+    };
+
+    documentListeners.get("click")({ target });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(focusCount, 1, `${label} focuses #top 1 time`);
+  }
+});
