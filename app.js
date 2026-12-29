@@ -951,6 +951,15 @@ document.addEventListener("click", (event) => {
     }
   }
 
+  // ブランドリンク (#top) も結果CTA・ヘッダーナビと同様、既定のアンカー移動では
+  // 着地heroセクションが非フォーカス可能なためフォーカスがBODYへ落ちる。遷移後に
+  // 着地セクション (tabindex="-1"]) へ移す (WP-CBW-006/007と同じ理由づけ)。
+  // ヘッダーとフッターの両ブランドリンクを対象とする。
+  const brandLink = event.target.closest('a.brand[href="#top"]');
+  if (brandLink) {
+    setTimeout(() => document.querySelector("#top")?.focus(), 0);
+  }
+
   const tracked = event.target.closest("[data-track]");
   if (tracked) {
     if (tracked.dataset.track === "diagnostic_started") diagnosticStarted = true;

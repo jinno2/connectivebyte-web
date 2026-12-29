@@ -144,3 +144,14 @@ Task: MS-004の次反復として、[WP-CBW-006 Result](#work-wp-cbw-006) が次
 
 Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence (WP-CBW-007)](#ms-004-継続的な品質改善) に記録した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（47件合格）。期待したフォーカス移動を比較記録と試験が満たしたため受入。読者成果や効率向上は独立した観測なしに主張しない。
 Result: 2026-12-29受入済み。ヘッダーナビ両アンカー（`#purpose`/`#vision`）の着地フォーカスを確保。公開ガードを含む `npm test` は192件合格。制約: 600px未満の表示幅ではヘッダーの `#purpose`/`#vision` リンク自体がCSSで非表示（設計どおり）のため、狭い画面のキーボード利用者は結果CTA等の他経路で各セクションへ到達する。次回候補: ブランドリンク (`#top`) やフッターのアンカー導線、および600px未満でナビリンクが非表示になる狭い画面のセクション到達導線の検討。
+
+Evidence (WP-CBW-008): 2026-12-29、変更前 `5cffb624f64d78c533bf4dccd8aca4f204fd3eb1`、変更後は同一checkoutの `app.js`・`index.html` 変更後。Playwrightの新規ブラウザーコンテキスト、Headless Chromium（chrome-headless-shell）、768×812 CSS pxで、README手順のローカルサーバー（`node server.js`、`127.0.0.1:4173`）に対し同一操作を比較した。ヘッダーブランドリンクはキーボード（Tab×2でブランドリンク、Enter）、フッターブランドリンクは `element.focus()` 後 Enter で起動した。変更前は両リンクともEnter後のフォーカスはBODYで可視フォーカス表示なし、hashは `#top`。変更後は両リンクともEnter直後に着地heroセクション（`tabindex="-1"` の `SECTION#top`）へフォーカスが移り、`:focus-visible` が真。判定: 仮説どおりヘッダー・フッター両ブランドリンクの着地フォーカスを確保した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（48件合格）、`npm test` は終了コード0（193件合格）。観測記録（個人情報なし）は run-local の `output/20261229-144319-470176/proof.json`。外部送信・本番API操作なし。読者成果は測定していない。
+
+### Work WP-CBW-008
+
+Status: done
+
+Task: MS-004の次反復として、[WP-CBW-007 Result](#work-wp-cbw-007) が次回候補に挙げた「ブランドリンク (`#top`) の着地フォーカス」を、[MS-004 の評価手順](../EVAL.md#ms-004-継続的な品質改善)に沿って同条件で比較した。変更前はヘッダー・フッター両ブランドリンクのEnter後にフォーカスがBODYへ落ちた（`#top` のheroセクションは `tabindex="-1"` 未設定で、`app.js` にも着地処理なし）。`index.html` で `#top` heroセクションに `tabindex="-1"` を追加し、`app.js` でブランドリンク起動後に着地セクションへフォーカスする最小変更を加え、`test/app-behavior.test.js` にブランドリンクの着地フォーカス試験を追加した。製品文言・計測・同意仕様は変更していない。
+
+Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence (WP-CBW-008)](#ms-004-継続的な品質改善) に記録した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（48件合格）。期待したフォーカス移動を比較記録と試験が満たしたため受入。読者成果や効率向上は独立した観測なしに主張しない。
+Result: 2026-12-29受入済み。ヘッダー・フッター両ブランドリンクの着地フォーカスを確保。公開ガードを含む `npm test` は193件合格。次回候補: 600px未満でヘッダーナビ `#purpose`/`#vision` リンクが非表示になる狭い画面のセクション到達導線の検討（WP-CBW-007 Result の残課題）。
