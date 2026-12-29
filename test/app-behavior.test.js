@@ -842,3 +842,31 @@ test("結果CTA起動時に遷移先セクションへフォーカスを移す",
     assert.equal(focusCount, expectedFocus, `#result-link href=${href} focuses section ${expectedFocus} time(s)`);
   }
 });
+
+test("ヘッダーナビのアンカー起動時に着地セクションへフォーカスを移す", async () => {
+  // ヘッダーナビの #purpose/#vision は着地セクション (tabindex="-1"]) へフォーカスする。
+  // ナビCTA (#diagnostic) は最初の関心選択肢へのフォーカスを優先するため対象外。
+  for (const { href, expectedFocus } of [
+    { href: "#purpose", expectedFocus: 1 },
+    { href: "#vision", expectedFocus: 1 },
+    { href: "#diagnostic", expectedFocus: 0 }
+  ]) {
+    let focusCount = 0;
+    const section = { focus() { focusCount += 1; } };
+    const navLink = { getAttribute(name) { return name === "href" ? href : null; } };
+    const isNavCta = href === "#diagnostic";
+    const { documentListeners } = setup({ elements: { [href]: section } });
+    await loadApp(`header-nav-focus-${href.slice(1)}`);
+    const target = {
+      closest(selector) {
+        if (selector === '.site-header nav a[href^="#"]') return navLink;
+        if (selector === '[data-cta-id="header_diagnostic"], [data-cta-id="hero_start"]') return isNavCta ? navLink : null;
+        return null;
+      }
+    };
+
+    documentListeners.get("click")({ target });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(focusCount, expectedFocus, `header nav href=${href} focuses section ${expectedFocus} time(s)`);
+  }
+});

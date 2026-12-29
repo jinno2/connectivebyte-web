@@ -133,3 +133,14 @@ Task: MS-004の次反復として、LPのキーボード導線の残る一角「
 
 Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence (WP-CBW-006)](#ms-004-継続的な品質改善) に記録した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（46件合格）。期待したフォーカス移動を比較記録と試験が満たしたため受入。読者成果や効率向上は独立した観測なしに主張しない。
 Result: 2026-12-29受入済み。変更後の操作で残る結果CTA遷移先（4セクション）の着地フォーカスと `#comparison` アンカー経由の入力欄フォーカスを確保。公開ガードを含む `npm test` は191件合格。次回候補: ヘッダーナビ (`#purpose`/`#vision`) など結果CTA以外のアンカー導線の着地フォーカス。
+
+Evidence (WP-CBW-007): 2026-12-29、変更前 `814da7b3c7228ced7d7cc40544c9c18ea1575d9d`、変更後は同一checkoutの `app.js`・`index.html` 変更後。Playwrightの新規ブラウザーコンテキスト、Headless Chromium 160.0.8195.19（chrome-headless-shell）、768×812 CSS px（ヘッダーナビの `#purpose`/`#vision` は600px未満で `display:none` のため768pxで観測）で、README手順のローカルサーバー（`node server.js`、`127.0.0.1:4173`）に対し同一操作（Tab×3でナビ「Purpose」/Tab×4でナビ「Vision」へ、Enter）を比較した。変更前はナビ「Purpose」のEnter後に `#purpose` セクション（WP-CBW-006の `tabindex="-1"` により）へフォーカスした一方、ナビ「Vision」はEnter後のフォーカスがBODYで可視フォーカス表示なし、hashは `#vision`。変更後は両ナビともEnter直後に着地セクション（`tabindex="-1"` のSECTION）へフォーカスが移り、`:focus-visible` が真。判定: 仮説どおりヘッダーナビ全アンカーの着地フォーカスを確保した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（47件合格）、`npm test` は終了コード0（192件合格）。観測記録（個人情報なし）は run-local の `output/20261229-142638-659343/proof.json`。外部送信・本番API操作なし。読者成果は測定していない。
+
+### Work WP-CBW-007
+
+Status: done
+
+Task: MS-004の次反復として、[WP-CBW-006 Result](#work-wp-cbw-006) が次回候補に挙げた「ヘッダーナビ (`#purpose`/`#vision`) の着地フォーカス」を、[MS-004 の評価手順](../EVAL.md#ms-004-継続的な品質改善)に沿って同条件で比較した。変更前はナビ「Vision」のEnter後にフォーカスがBODYへ落ち（`#vision` は `tabindex="-1"` 未設定）、ナビ「Purpose」はWP-CBW-006の `tabindex` により着地していた。`index.html` で `#vision` セクションに `tabindex="-1"` を追加し、`app.js` でヘッダーナビのアンカー（ナビCTA `#diagnostic` を除く）起動後に着地セクションへフォーカスする最小変更を加え、`test/app-behavior.test.js` にヘッダーナビの着地フォーカス試験を追加した。製品文言・計測・同意仕様は変更していない。
+
+Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence (WP-CBW-007)](#ms-004-継続的な品質改善) に記録した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（47件合格）。期待したフォーカス移動を比較記録と試験が満たしたため受入。読者成果や効率向上は独立した観測なしに主張しない。
+Result: 2026-12-29受入済み。ヘッダーナビ両アンカー（`#purpose`/`#vision`）の着地フォーカスを確保。公開ガードを含む `npm test` は192件合格。制約: 600px未満の表示幅ではヘッダーの `#purpose`/`#vision` リンク自体がCSSで非表示（設計どおり）のため、狭い画面のキーボード利用者は結果CTA等の他経路で各セクションへ到達する。次回候補: ブランドリンク (`#top`) やフッターのアンカー導線、および600px未満でナビリンクが非表示になる狭い画面のセクション到達導線の検討。
