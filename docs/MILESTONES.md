@@ -70,19 +70,26 @@ Plan ID: PLAN-CBW-MS-003
 
 Outcome: 購読・解除と匿名の利用状況を分け、同意なしの取得や属性推定をせずに結果を説明できる。
 Acceptance: 同意・拒否・撤回の各状態を確認し、`node --test test/events.test.js test/server.test.js test/app-behavior.test.js` が合格する。実際の購読・解除・配信は所管の証拠で個別に判定する。
-Evidence: pending
-Status: planned
+Evidence: 2026-12-29 22:14 JST、対象commit `645a2116c22e8d530cb21204f114fcc53052e832`。README手順で起動（`node server.js`、`127.0.0.1:4173`）。Headless Chromium 160（Playwright駆動）・375 CSS px・新規セッション2本で [評価手順](../EVAL.md#ms-003-同意を尊重した改善) の4状態を再現した記録（個人情報なし。ダミーアドレスは予約済み `.invalid` ドメイン。生観測ログは run-local の `output/20261229-131009-317614/proof.json`）:
+1. 同意前: consent未保存（null）・events保存なし・同意パネル `#consent-panel` 表示（checkbox未チェック）。関心選択（B Bridge）を行っても `/api/events` は未送信（識別子を送らない読み出し専用の GET `/api/stats` のみ）。
+2. 同意後: `#analytics-consent` をチェックし「選択を保存」→ consent = `{analytics:true, email:false, decided:true}`・パネル非表示・`anonymous_id` はこの時点で初めて生成。`landing_viewed` 1件（anonymous_id・source_id・campaign_id・asset_id・segment・channel・cta_id=`consent_accepted`・occurred_at。utmは空・PIIなし）を同一オリジン POST `/api/events` へ送信（202）し、送信済み分は端末のeventsから除去。
+3. 「必須のみ」による拒否（別の新規セッション）: 「必須のみ」→ consent = `{analytics:false, email:false, decided:true}`・events保存なし・`/api/events` 未送信・`anonymous_id` 未生成。
+4. 撤回後: 同意済みセッションで「プライバシー設定」からパネル再表示（checkboxは現行同意を反映）し「必須のみ」→ consent = `{analytics:false, email:false, decided:true}`・events保存は破棄（0件）・以降の `/api/events` 送信なし。`anonymous_id` は端末に残るが以後送信されない（ローカルのみの乱数ID）。
+5. メール経路の分離: 拒否済みセッションで `#email-consent` を明示チェックし、`.invalid` ダミーアドレスで登録 → 同一オリジン POST `/api/subscribe` のみ（本文 `{email, consent:true}`。analytics未同意のため `anonymous_id` を含まない）。`/api/events` は当セッションで一度も送信されず、events保存は0件のまま。ローカルserverの202受付と「登録を受け付けました…確認メール」表示を観測した（実際の購読確定・確認メール・配信は所管証拠対象のため本受入では判定しない）。
+`node --test test/events.test.js test/server.test.js test/app-behavior.test.js` は終了コード0（58件合格）。判定: 合格（[評価手順](../EVAL.md#ms-003-同意を尊重した改善)）。同意拒否・撤回後の同意必須イベント送信なし、およびメールと匿名イベントの分離を観測で確認。
+Status: accepted
 Dependency: MS-001 の基本体験確認 — 2026-12-29 受入済み。WP-CBW-003 は実行可能。
 
 Plan Ref: PLAN-CBW-MS-003
 
 ### Work WP-CBW-003
 
-Status: ready
+Status: done
 
 Task: `npm run serve` で対象commitをローカル起動し、新しいブラウザーセッションでLPの同意状態を一回ずつ確認する。[MS-003 の評価手順](../EVAL.md#ms-003-同意を尊重した改善)に沿って、同意前、匿名解析への同意後、「必須のみ」による拒否、同意後にプライバシー設定から拒否した撤回後を確認する。各状態の `consent` と `events` の保存値、同意UIの表示、発生した同一オリジン `/api/events` の送信有無とイベント項目を記録する。ニュースレターは `#email-consent` の明示選択と同一オリジン `/api/subscribe` の経路が匿名イベントと分離されることを `.invalid` のダミー値で確認し、アドレスや個人情報を記録しない。実際の購読確定・配信、本番API、記事ページの `article_viewed` は対象外とする。対象挙動に差があれば、再現したMS-003範囲の最小修正と同条件の再確認を行う。
 
 Acceptance: 対象commit・確認日・ブラウザー・表示幅を記し、4つの同意状態それぞれについて保存・表示・送信の結果と期待値を個人情報なしで [MS-003 Evidence](#ms-003-同意を尊重した改善) に記録する。メール経路と匿名イベントの分離も観測で確認する。`node --test test/events.test.js test/server.test.js test/app-behavior.test.js` が終了コード0で合格すること。実測できない項目や差異は未確認または不合格として解除条件とともに記録し、合格扱いにしない。
+Result: 2026-12-29 実施・合格。観測記録は [MS-003 Evidence](#ms-003-同意を尊重した改善) 参照。対象挙動に差異なし（製品コード無変更）。
 
 ## MS-004: 継続的な品質改善
 
@@ -92,4 +99,4 @@ Outcome: 一度に一つの改善仮説を、同じ操作条件の前後記録�
 Acceptance: 変更前後の操作条件・観察結果・制約を記録し、関連する `node --test test/logic.test.js test/app-behavior.test.js` が合格する。読者成果や効率向上は独立した証拠なしに主張しない。
 Evidence: pending
 Status: planned
-Dependency: MS-001〜MS-003 の受入証拠。
+Dependency: MS-001〜MS-003 の受入証拠 — いずれも2026-12-29 受入済み。WP-CBW-004 の定義が実行可能。
