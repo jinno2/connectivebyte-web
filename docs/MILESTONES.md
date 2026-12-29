@@ -99,7 +99,7 @@ Outcome: 一度に一つの改善仮説を、同じ操作条件の前後記録�
 Acceptance: 変更前後の操作条件・観察結果・制約を記録し、関連する `node --test test/logic.test.js test/app-behavior.test.js` が合格する。読者成果や効率向上は独立した証拠なしに主張しない。
 Evidence: 2026-12-29、変更前 `fbe0c29d2bf86df5d1c7de12f52ad46c224a3d40`、変更後 `c8be185084577c288c873d34fefbef5bae2c7cce`。Playwrightの新規ブラウザーコンテキスト、Chromium 159.0.8154.58、375×812 CSS pxで、ページ先頭からTabで各CTAへ移動しEnterを押した。変更前はヘッダーCTA（3 Tab）・ヒーローCTA（4 Tab）とも、Enter後のフォーカスはBODYで可視フォーカス表示なし、hashは `#diagnostic`。続くTab 1回で最初の選択肢Eへ移り、2px solidのフォーカス枠が見えた。変更後は両CTAともEnter直後に同じ選択肢Eへ移り、`:focus-visible` と2px solid枠が確認でき、追加Tabは0回。判定: 仮説どおり両CTAで選択肢到達までのTabを1回減らした。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（44件合格）、`npm test` は終了コード0（189件合格）。変更前アプリは記録したcommitの `app.js` をローカル配信して比較。外部送信・本番API操作なし。読者成果は測定していない。
 Status: accepted
-Dependency: MS-001〜MS-003 の受入証拠 — いずれも2026-12-29受入済み。WP-CBW-004とMS-004も2026-12-29受入済み。
+Dependency: MS-001〜MS-003 の受入証拠 — いずれも2026-12-29受入済み。WP-CBW-004・WP-CBW-005とMS-004も2026-12-29受入済み。
 
 Plan Ref: PLAN-CBW-MS-004
 
@@ -111,3 +111,14 @@ Task: LP のキーボード導線の一角「CTA起動から関心5択への到�
 
 Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・Tab回数・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence](#ms-004-継続的な品質改善) に記録した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（44件合格）。期待したフォーカス移動を両CTAで比較記録と試験が満たしたため受入。読者成果や効率向上は独立した観測なしに主張しない。
 Result: 2026-12-29受入済み。変更後の操作でCTA起動から最初の関心選択肢までのTabを1回削減。公開ガードを含む `npm test` は189件合格。
+
+Evidence (WP-CBW-005): 2026-12-29、変更前 `f806ee6a650ba6c6beba7a71279ac750c4739808`、変更後は同一checkoutの `app.js` 変更後。Playwrightの新規ブラウザーコンテキスト、Headless Chromium 160.0.8195.19、375×812 CSS pxで、README手順のローカルサーバー（`node server.js`、`127.0.0.1:4173`）に対し同一操作（Tab×8で関心Bへ、Enterで選択、Tab×1で結果CTA「更新を受け取る」、Enter）を比較した。変更前はEnter後のフォーカスはBODYで可視フォーカス表示なし、hashは `#newsletter`、続くTab 1回で `#email` へ到達した。変更後はEnter直後に `#email` へフォーカスが移り、`:focus-visible` が真、追加Tabは0回（スクロールは `scroll-behavior: smooth` で滑らかに着地）。判定: 仮説どおり結果CTAから登録入力欄までのTabを1回減らした。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（45件合格）、`npm test` は終了コード0（190件合格）。外部送信・本番API操作なし。読者成果は測定していない。
+
+### Work WP-CBW-005
+
+Status: done
+
+Task: MS-004の次反復として、LPのキーボード導線の一角「関心選択B後の結果CTA起動から購読入力への到達」を、[MS-004 の評価手順](../EVAL.md#ms-004-継続的な品質改善)に沿って同条件で比較した。変更前の結果CTA「更新を受け取る」（`#result-link`、`href=#newsletter`）はEnter後にフォーカスがBODYへ落ち、`#email` までTabを1回要した。`app.js` で `#newsletter` 行きの結果CTA起動後に `#email` へフォーカスする最小変更を加え、`test/app-behavior.test.js` に結果CTA起動時のフォーカス移動（`#newsletter` 以外の遷移先では動かないことを含む）の試験を追加した。製品文言・計測・同意仕様は変更していない。
+
+Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・Tab回数・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence (WP-CBW-005)](#ms-004-継続的な品質改善) に記録した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（45件合格）。期待したフォーカス移動を比較記録と試験が満たしたため受入。読者成果や効率向上は独立した観測なしに主張しない。
+Result: 2026-12-29受入済み。変更後の操作で結果CTA起動から購読メール欄までのTabを1回削減。公開ガードを含む `npm test` は190件合格。次回候補: `#comparison` など他の遷移先でも同様の着地フォーカスを検討する（`openComparisonWorkflow` のフォーカスがアンカー移動でBODYへ戻る観測あり）。

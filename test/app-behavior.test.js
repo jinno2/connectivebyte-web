@@ -794,3 +794,25 @@ test("CTA起動時に最初の関心選択肢へキーボードフォーカス�
     assert.equal(focusCount, 1, `${ctaId} activates the first interest choice`);
   }
 });
+
+test("結果CTA起動時に購読メール欄へフォーカスを移す", async () => {
+  // #newsletter行きの結果CTA（更新を受け取る）だけがメール欄へフォーカスを移す
+  for (const { href, expectedFocus } of [
+    { href: "#newsletter", expectedFocus: 1 },
+    { href: "#comparison", expectedFocus: 0 },
+    { href: "#resources", expectedFocus: 0 }
+  ]) {
+    let focusCount = 0;
+    const emailInput = { focus() { focusCount += 1; } };
+    const resultLink = { getAttribute(name) { return name === "href" ? href : null; } };
+    const { documentListeners } = setup({ elements: { "#result-link": resultLink, "#email": emailInput } });
+    await loadApp(`result-link-focus-${href}`);
+    const target = {
+      closest(selector) { return selector === "#result-link" ? resultLink : null; }
+    };
+
+    documentListeners.get("click")({ target });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(focusCount, expectedFocus, `#result-link href=${href} focuses #email ${expectedFocus} time(s)`);
+  }
+});
