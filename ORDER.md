@@ -26,6 +26,6 @@ MS-004 継続的な品質改善。WP-CBW-004〜WP-CBW-009を含め2026-12-29受�
 
 ### PLAN-CBW-MS-005
 
-MS-005 最新受入版の公開と公開後確認。現在の唯一の未達成果。`github-pages` 環境ポリシーが `main` を許可するまでwaiting。許可後は [WP-CBW-010](docs/MILESTONES.md#work-wp-cbw-010) の既存Deploy Pages workflowを現行mainで実行し、同カードの公開版・操作・リンク・試験の受入条件を確認する。設定変更はGitHub環境の所管者に依存し、このrepoのファイル変更では解除できない。
+MS-005 最新受入版の公開と公開後確認。現行計画で唯一の未達マイルストーン。`github-pages` 環境ポリシーが `main` を許可するまでwaiting。許可後は [WP-CBW-010](docs/MILESTONES.md#work-wp-cbw-010) の既存Deploy Pages workflowを現行mainで実行し、同カードの公開版・操作・リンク・試験の受入条件を確認する。設定変更はGitHub環境の所管者に依存し、このrepoのファイル変更では解除できない。
 
 Plan ID は安定識別子として維持する。Work の状態・Acceptance・Evidence は MILESTONES、実行可能な一件は [GOAL.md](docs/GOAL.md) が指す。計画の再評価は、目的・制約、受入結果、依存、または計画範囲内の新証拠が変わった場合に限る。
