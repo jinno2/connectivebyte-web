@@ -7,7 +7,7 @@
 | Plan ID | 計画ノード | Work ID |
 | --- | --- | --- |
 | PLAN-CBW-MS-001 | [MS-001 基本体験の安定](../ORDER.md#plan-cbw-ms-001) | WP-CBW-001 |
-| PLAN-CBW-MS-002 | [MS-002 内容と導線の整合](../ORDER.md#plan-cbw-ms-002) | — |
+| PLAN-CBW-MS-002 | [MS-002 内容と導線の整合](../ORDER.md#plan-cbw-ms-002) | WP-CBW-002 |
 | PLAN-CBW-MS-003 | [MS-003 同意を尊重した改善](../ORDER.md#plan-cbw-ms-003) | — |
 | PLAN-CBW-MS-004 | [MS-004 継続的な品質改善](../ORDER.md#plan-cbw-ms-004) | — |
 
@@ -39,7 +39,23 @@ Outcome: 公開内容が読者に約束することと次の行動が一致し�
 Acceptance: 公開対象の各ページと導線の確認記録を残し、`node --test test/site-files.test.js` が合格する。
 Evidence: pending
 Status: planned
-Dependency: MS-001 の基本体験確認 — 2026-12-29 受入済み（作業範囲の特定待ち）。
+Dependency: MS-001 の基本体験確認 — 2026-12-29 受入済み（作業範囲は Work WP-CBW-002 として定義済み）。
+
+Plan Ref: PLAN-CBW-MS-002
+
+### Work WP-CBW-002
+
+Status: ready
+
+Task: 公開対象を配信物（[deploy workflow](../.github/workflows/deploy_pages.yml) の `Prepare publish tree` が作る `_site/` = トップページ資産 + `content/`）を基準に、[MS-002 の評価手順](../EVAL.md#ms-002-内容と導線の整合)に沿い、次の各ページの案内文・着地先・提供範囲を一つずつ照合して記録する。製品コードは変更しない。
+
+1. LP [index.html](../index.html): 関心選択から購読欄 `#newsletter` への導線、og/title の公開文字列、トップページとしての提供約束。
+2. LP からの内部リンク（相対 `href` 5本）: `content/02-entry-read/`、`content/17-org-pdf/`、`content/18-blog/quetab-ai-game-builder/`、`content/18-blog/ozbrain-ja-knowledge/`、`content/18-blog/subscription-cap-flip-scan/`。各着地画面の案内文と実際の提供内容の一致。
+3. [sitemap.xml](../sitemap.xml) 掲載の index許可ページ: LP・上記3記事・`content/20-patent-judgment-challenge/`。特許判定チャレンジは[採点ルーブリック](../content/20-patent-judgment-challenge/index.html#rubric)と[限界の明示](../content/20-patent-judgment-challenge/index.html#limits)を含めて約束と実際が一致すること。
+4. noindex の承認資産配信ページ（`content/01-17系` の `metadata.json` を持つ配信ページ）: sitemap 非掲載と noindex 運用が一致していること。
+5. 提供範囲: `content/17-org-pdf/` から配信する `organization-guide.pdf`（無料提供の案内と配信物の一致、[公開規約](../AGENTS.md)に照らした公開確認）。
+
+Acceptance: 対象commit・確認方法・確認した各ページの案内文・着地先・約束と根拠を個人情報なしで記録し、`node --test test/site-files.test.js` が終了コード0で合格すること。リンク切れや説明の不一致は不合格として差分と再確認結果を記録し、提供範囲を裏付けられない項目は未確認として残す（[評価](../EVAL.md#ms-002-内容と導線の整合)の判定区分に従う）。
 
 ## MS-003: 同意を尊重した改善
 
