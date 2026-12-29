@@ -155,3 +155,15 @@ Task: MS-004の次反復として、[WP-CBW-007 Result](#work-wp-cbw-007) が次
 
 Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence (WP-CBW-008)](#ms-004-継続的な品質改善) に記録した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（48件合格）。期待したフォーカス移動を比較記録と試験が満たしたため受入。読者成果や効率向上は独立した観測なしに主張しない。
 Result: 2026-12-29受入済み。ヘッダー・フッター両ブランドリンクの着地フォーカスを確保。公開ガードを含む `npm test` は193件合格。次回候補: 600px未満でヘッダーナビ `#purpose`/`#vision` リンクが非表示になる狭い画面のセクション到達導線の検討（WP-CBW-007 Result の残課題）。
+
+### Work WP-CBW-009
+
+Status: waiting
+
+Task: MS-004の次反復として、WP-CBW-007/008のResultが示した600px未満の残課題「ヘッダーナビの `#purpose`/`#vision` リンクが非表示になり、狭い画面のキーボード経路から外れる」を進める。候補を比較した結果、Purpose/Visionを直接表示すると既存の5択CTAと合わせて狭いヘッダーを圧迫するため、必要な二つのsection linkと既存CTAを一つのネイティブ開閉ナビにまとめる案を選んだ。待つ場合や受入済みのデスクトップ着地フォーカスを再確認する場合より、目的に沿うモバイル経路を直接増やせる。三つのリンクを一度に収める局所変更で、依存追加は不要。
+
+Acceptance: [MS-004の評価手順](../EVAL.md#ms-004-継続的な品質改善)に沿い、変更前後を同じ375×812 CSS px、同じローカル起動条件で比較する。変更後にキーボードで開閉ナビへ到達して開き、PurposeとVisionの両リンクをキーボードで起動したとき、対応するsectionへ可視フォーカス付きで着地することを観測する。個人情報なしの観測をEvidenceへ記録し、`node --test test/logic.test.js test/app-behavior.test.js` と公開ガードを含む `npm test` が合格すること。全条件を観測できない場合はwaitingのままとする。
+
+Evidence (WP-CBW-009): 2026-12-30、基準commit `d8ecf47452abf2b35876db165f63c3545c425850`、Headless Chromium 159.0.8154.58、ローカル `node server.js`、375×812 CSS px。変更前はヘッダーナビ `#purpose`/`#vision` がcomputed display `none` で、Tab順にも現れなかった。変更後は開閉ナビのsummaryが表示されTab順に現れ、文書幅360pxで横overflowはなかった。開いたdetails内のPurposeリンクからTab・Enterを送り、`#purpose`への移動と可視focusを観測した。開閉summaryのEnter/Spaceによる起動、およびVisionの同条件ブラウザー往復は今回のブラウザー入力経路では観測できていないため、Acceptanceは未完了。生観測と制約: run-local `output/20261229-145728-168501/proof.json`。`node --test test/app-behavior.test.js` は26件合格、`npm test` は193件合格（公開ガード含む）。外部送信・本番API操作なし。
+
+Result: 実装と自動試験は完了。ブラウザー観測がAcceptance全条件を満たさないためwaiting。次の確認は同条件で開閉summaryをEnterまたはSpaceで操作し、Purpose/Vision両方の着地フォーカスを記録すること。

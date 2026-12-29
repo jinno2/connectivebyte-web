@@ -844,8 +844,12 @@ test("結果CTA起動時に遷移先セクションへフォーカスを移す",
 });
 
 test("ヘッダーナビのアンカー起動時に着地セクションへフォーカスを移す", async () => {
-  // ヘッダーナビの #purpose/#vision は着地セクション (tabindex="-1"]) へフォーカスする。
+  // 通常ナビとモバイルdetailsのリンクは同じアンカー処理で着地セクションへ移る。
   // ナビCTA (#diagnostic) は最初の関心選択肢へのフォーカスを優先するため対象外。
+  const html = readFileSync(fileURLToPath(new URL("../index.html", import.meta.url)), "utf8");
+  const css = readFileSync(fileURLToPath(new URL("../styles.css", import.meta.url)), "utf8");
+  assert.match(html, /<details class="mobile-nav">\s*<summary>ページ内リンク<\/summary>\s*<div class="mobile-nav-links">[\s\S]*?href="#purpose"[\s\S]*?href="#vision"[\s\S]*?href="#diagnostic"[\s\S]*?<\/div>\s*<\/details>/);
+  assert.match(css, /@media \(max-width: 600px\)[\s\S]*?\.site-header nav > a \{ display: none; \}[\s\S]*?\.mobile-nav \{ display: block;/);
   for (const { href, expectedFocus } of [
     { href: "#purpose", expectedFocus: 1 },
     { href: "#vision", expectedFocus: 1 },
