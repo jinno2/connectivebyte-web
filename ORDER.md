@@ -22,4 +22,8 @@ MS-003 同意を尊重した改善。MS-001 の受入後、確認する同意状
 
 MS-004 継続的な品質改善。MS-001〜MS-003 の受入後、検証可能な改善仮説と比較条件を定める。
 
+### PLAN-CBW-MS-005
+
+MS-005 最新受入版の公開と公開後確認。WP-CBW-009を含む現行mainを既存Deploy Pages workflowで公開し、公開版の対象commitとモバイルナビの表示・キーボード操作を確認する。現在のwaiting状態と解除条件は [WP-CBW-010](docs/MILESTONES.md#work-wp-cbw-010) を参照する。
+
 Plan ID は安定識別子として維持する。Work の状態・Acceptance・Evidence は MILESTONES、実行可能な一件は [GOAL.md](docs/GOAL.md) が指す。計画の再評価は、目的・制約、受入結果、依存、または計画範囲内の新証拠が変わった場合に限る。

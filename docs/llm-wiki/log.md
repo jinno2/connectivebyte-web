@@ -44,3 +44,9 @@ inbox `auto_merge_blocked`「PR #39: CI checks failed and stale-base refresh is 
 
 - **Verification**: 相対リンク、Plan ID/Work ID、GOAL→MILESTONES→DOTの対応、Workカードの形式とUTF-8バイト数を構造確認し、REPO_METADATA.json の両source_hashを実Git blobと照合した。
 - **Unverified**: `tools/check_agents_wiring.py` は投入時commitに存在せず実行できなかった。変更したAGENTS.mdの参照先は構造確認した。
+
+## 2026-12-29 — 公開版同期の未達をMS-005へ登録
+
+WP-CBW-009を含む現行mainはローカル受入済みだが、公開サイトは2026-12-05の応答のままで、最新Deploy Pages試行はrunner開始前に失敗していた。MS-001〜MS-004のローカル受入条件とは分け、公開版の同期と375 CSS pxでのキーボード導線確認をMS-005/WP-CBW-010としてwaitingに登録した。状態と再開条件は[GOAL.md](../GOAL.md)と[MILESTONES.md](../MILESTONES.md)を参照。
+
+- **Verification**: 公開URLはHTTP 200だが `Last-Modified` は2026-12-05で、現行 `index.html` にある `details.mobile-nav` は公開HTMLに含まれないことを確認。最新Deploy Pages jobはworkflow step開始前にrunnerが割り当たらず失敗。受入手順は[EVAL.md](../../EVAL.md)、既存実行経路は[Deploy Pages workflow](../../.github/workflows/deploy_pages.yml)を参照。
