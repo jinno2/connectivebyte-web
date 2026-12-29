@@ -9,7 +9,7 @@
 | PLAN-CBW-MS-001 | [MS-001 基本体験の安定](../ORDER.md#plan-cbw-ms-001) | WP-CBW-001 |
 | PLAN-CBW-MS-002 | [MS-002 内容と導線の整合](../ORDER.md#plan-cbw-ms-002) | WP-CBW-002 |
 | PLAN-CBW-MS-003 | [MS-003 同意を尊重した改善](../ORDER.md#plan-cbw-ms-003) | WP-CBW-003 |
-| PLAN-CBW-MS-004 | [MS-004 継続的な品質改善](../ORDER.md#plan-cbw-ms-004) | — |
+| PLAN-CBW-MS-004 | [MS-004 継続的な品質改善](../ORDER.md#plan-cbw-ms-004) | WP-CBW-004 |
 
 許可済み事業参照IDは指定されていないため、各段階は既存のリポ目的に接続し、事業IDや事業定義を推測しない。後続段階の具体的な実行Workは依存が満たされた時点で追加する。
 
@@ -99,4 +99,14 @@ Outcome: 一度に一つの改善仮説を、同じ操作条件の前後記録�
 Acceptance: 変更前後の操作条件・観察結果・制約を記録し、関連する `node --test test/logic.test.js test/app-behavior.test.js` が合格する。読者成果や効率向上は独立した証拠なしに主張しない。
 Evidence: pending
 Status: planned
-Dependency: MS-001〜MS-003 の受入証拠 — いずれも2026-12-29 受入済み。WP-CBW-004 の定義が実行可能。
+Dependency: MS-001〜MS-003 の受入証拠 — いずれも2026-12-29 受入済み。WP-CBW-004 は実行可能。
+
+Plan Ref: PLAN-CBW-MS-004
+
+### Work WP-CBW-004
+
+Status: ready
+
+Task: 対象操作を LP のキーボード導線（主要CTA起動 → 関心5択 → 結果欄 `#route-result`）の一角「CTA起動から関心選択への到達」とし、[MS-004 の評価手順](../EVAL.md#ms-004-継続的な品質改善)に沿って改善仮説を評価前に定める。仮説: ヘッダーCTA「5択を始める」とヒーローCTA「関心から始める」（いずれも `href="#diagnostic"` のアンカー）は現在フォーカスを移動せず、[MS-001 Evidence](#ms-001-基本体験の安定) のとおり新規セッションではTab×8・CTA起動後も選択肢の前のボタンをTabで通過する。CTA起動時にキーボードフォーカスを5択の最初の選択肢（`button[data-interest]` の先頭）へ移すことで、CTAから関心選択までのTab回数を減らし、選択肢の通り過ぎ誤操作を防げる。期待値は MS-001 の受入条件（キーボードによる関心選択から購読フォームへの到達）に結びつける。手順: 変更前の対象commitで 375 CSS px・新規セッションのキーボード操作により CTA起動 → 選択肢到達までのTab回数・到達先・フォーカス表示を記録し、`app.js` にCTA起動時のフォーカス移動の最小変更を加え、`test/app-behavior.test.js` にCTA起動時のフォーカス移動の試験を追加した上で、同一条件（同幅・新規セッション・同一操作）で変更後を記録する。製品文言・計測・同意仕様は変更しない。
+
+Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・Tab回数・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence](#ms-004-継続的な品質改善) に記録する。`node --test test/logic.test.js test/app-behavior.test.js` が終了コード0で合格すること。事前に定めた期待値を比較記録と試験が満たせば合格、満たさなければ仮説か実装を見直す。比較条件・基準・片方の観測が欠けた項目は未確認とし、合格扱いにしない。読者成果や効率向上は独立した観測なしに主張しない。
