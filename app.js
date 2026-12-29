@@ -924,12 +924,19 @@ document.addEventListener("click", (event) => {
     setTimeout(() => document.querySelector("[data-interest]")?.focus(), 0);
   }
 
-  // 結果CTA「更新を受け取る」(#newsletter) は既定のアンカー移動でフォーカスがBODYへ
-  // 落ちるため、遷移後に購読フォームのメール欄 (#email) へ移す — 関心選択から
-  // 登録入力までのTabを1回減らす (CTA→5択と同じ理由づけ、MS-001の購読導線に対応)。
+  // 結果CTAは既定のアンカー移動でフォーカスがBODYへ落ちるため、遷移後に着地先へ
+  // 移す — 関心選択から次の行動までのTabを1回減らす (WP-CBW-004/005と同じ理由づけ)。
+  // #newsletter は購読フォームのメール欄 (#email)、#comparison は直下のworkflow処理
+  // (#comparison-theme)、それ以外 (#frontier/#organization/#purpose/#resources) は
+  // 着地セクション自身 (tabindex="-1"]) へ。
   const routeLink = event.target.closest("#result-link");
-  if (routeLink && routeLink.getAttribute("href") === "#newsletter") {
-    setTimeout(() => document.querySelector("#email")?.focus(), 0);
+  if (routeLink) {
+    const routeHref = routeLink.getAttribute("href") || "";
+    if (routeHref === "#newsletter") {
+      setTimeout(() => document.querySelector("#email")?.focus(), 0);
+    } else if (routeHref.startsWith("#") && routeHref !== "#comparison") {
+      setTimeout(() => document.querySelector(routeHref)?.focus(), 0);
+    }
   }
 
   const tracked = event.target.closest("[data-track]");
@@ -943,7 +950,12 @@ document.addEventListener("click", (event) => {
 
   const action = event.target.closest("[data-action]")?.dataset.action;
   if (action === "open-comparison") openComparisonWorkflow();
-  if (!action && event.target.closest('a[href="#comparison"]')) openComparisonWorkflow();
+  if (!action && event.target.closest('a[href="#comparison"]')) {
+    openComparisonWorkflow();
+    // アンカー移動は既定の断片ナビゲーションでフォーカスをBODYへ戻すため、
+    // 移動後にテーマ入力欄へフォーカスを置き直す (WP-CBW-005 Result の観測対応)。
+    setTimeout(() => document.querySelector("#comparison-theme")?.focus(), 0);
+  }
   if (action === "complete-comparison") {
     const theme = document.querySelector("#comparison-theme").value.trim();
     const next = document.querySelector("#comparison-next").value.trim();

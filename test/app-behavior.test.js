@@ -724,15 +724,16 @@ test("比較テンプレートへのアンカーCTAは着地時にworkflowを開
   // 実HTML (#diagnostic-comparison-link) と同じ構造: a[href="#comparison"] 内のspanをクリックする
   const label = domNode("span", { "aria-hidden": "true" }, domNode("a", { href: "#comparison" }));
   documentListeners.get("click")({ target: label });
+  assert.deepEqual(focusCalls, ["theme"], "クリック直後にテーマ入力欄へフォーカスする");
   await flush();
   assert.equal(workflow.hidden, false, "アンカーCTAの着地でworkflowを開く");
-  assert.deepEqual(focusCalls, ["theme"], "テーマ入力欄へフォーカスする");
+  assert.deepEqual(focusCalls, ["theme", "theme"], "アンカー移動後もテーマ入力欄へフォーカスを置き直す");
   assert.equal(viewedCount(), 1, "アンカー経由もカードボタンと同じイベントで1回だけ計測する");
 
   documentListeners.get("click")({ target: domNode("button", { "data-action": "open-comparison" }) });
   await flush();
   assert.equal(workflow.hidden, false, "カード内ボタンでもworkflowを開く");
-  assert.deepEqual(focusCalls, ["theme", "theme"], "ボタン経由でもテーマ入力欄へフォーカスする");
+  assert.deepEqual(focusCalls, ["theme", "theme", "theme"], "ボタン経由でもテーマ入力欄へフォーカスする");
   assert.equal(viewedCount(), 2, "各クリックで1回ずつ計測する");
 });
 
@@ -814,5 +815,30 @@ test("結果CTA起動時に購読メール欄へフォーカスを移す", async
     documentListeners.get("click")({ target });
     await new Promise((resolve) => setTimeout(resolve, 0));
     assert.equal(focusCount, expectedFocus, `#result-link href=${href} focuses #email ${expectedFocus} time(s)`);
+  }
+});
+
+test("結果CTA起動時に遷移先セクションへフォーカスを移す", async () => {
+  // #newsletter (#email)・#comparison (workflow) 以外の結果CTAは着地セクション
+  // (tabindex="-1" を持つ #frontier/#organization/#purpose/#resources) へフォーカスする
+  for (const { href, expectedFocus } of [
+    { href: "#frontier", expectedFocus: 1 },
+    { href: "#organization", expectedFocus: 1 },
+    { href: "#purpose", expectedFocus: 1 },
+    { href: "#resources", expectedFocus: 1 },
+    { href: "#comparison", expectedFocus: 0 }
+  ]) {
+    let focusCount = 0;
+    const section = { focus() { focusCount += 1; } };
+    const resultLink = { getAttribute(name) { return name === "href" ? href : null; } };
+    const { documentListeners } = setup({ elements: { "#result-link": resultLink, [href]: section } });
+    await loadApp(`result-link-section-focus-${href.slice(1)}`);
+    const target = {
+      closest(selector) { return selector === "#result-link" ? resultLink : null; }
+    };
+
+    documentListeners.get("click")({ target });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(focusCount, expectedFocus, `#result-link href=${href} focuses section ${expectedFocus} time(s)`);
   }
 });
