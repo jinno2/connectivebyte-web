@@ -939,6 +939,18 @@ document.addEventListener("click", (event) => {
     }
   }
 
+  // ヘッダーナビのアンカー (#purpose/#vision) も結果CTAと同様、既定のアンカー移動では
+  // 着地要素が非フォーカス可能な場合 (#vision) にフォーカスがBODYへ落ちるため、遷移後に
+  // 着地セクション (tabindex="-1"]) へ移す。ナビCTA (#diagnostic) は最初の関心選択肢へ
+  // のフォーカス (上記diagnosticCta) を優先するため対象外。
+  const navAnchor = event.target.closest('.site-header nav a[href^="#"]');
+  if (navAnchor && !diagnosticCta) {
+    const navHref = navAnchor.getAttribute("href") || "";
+    if (navHref.startsWith("#")) {
+      setTimeout(() => document.querySelector(navHref)?.focus(), 0);
+    }
+  }
+
   const tracked = event.target.closest("[data-track]");
   if (tracked) {
     if (tracked.dataset.track === "diagnostic_started") diagnosticStarted = true;
