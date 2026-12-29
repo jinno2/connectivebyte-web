@@ -50,3 +50,10 @@ inbox `auto_merge_blocked`「PR #39: CI checks failed and stale-base refresh is 
 WP-CBW-009を含む現行mainはローカル受入済みだが、公開サイトは2026-12-05の応答のままで、最新Deploy Pages試行はrunner開始前に失敗していた。MS-001〜MS-004のローカル受入条件とは分け、公開版の同期と375 CSS pxでのキーボード導線確認をMS-005/WP-CBW-010としてwaitingに登録した。状態と再開条件は[GOAL.md](../GOAL.md)と[MILESTONES.md](../MILESTONES.md)を参照。
 
 - **Verification**: 公開URLはHTTP 200だが `Last-Modified` は2026-12-05で、現行 `index.html` にある `details.mobile-nav` は公開HTMLに含まれないことを確認。最新Deploy Pages jobはworkflow step開始前にrunnerが割り当たらず失敗。受入手順は[EVAL.md](../../EVAL.md)、既存実行経路は[Deploy Pages workflow](../../.github/workflows/deploy_pages.yml)を参照。
+
+## 2026-12-29 — MS-005の待機原因をrunner不足から環境ブランチポリシーへ訂正
+
+MS-005/WP-CBW-010の待機原因として記録していた「Deploy Pages runnerの利用待ち」は誤りだった。最新deploy試行はrunnerが割り当たる前に `github-pages` 環境のデプロイブランチポリシー（`master` のみ許可）で拒否されていた。状態の正本（[GOAL.md](../GOAL.md)、[MILESTONES.md](../MILESTONES.md)）を検証済みの原因と解除操作に更正した。MS-005はwaitingのまま。
+
+- **Verification**: run 52550905154のjob（labels `self-hosted, linux, x64`、`runner_id` 0、stepsなし）のannotationは `Branch "main" is not allowed to deploy to github-pages due to environment protection rules.`。環境の `deployment_branch_policy` は `master` のみ、既定分支は `main`。同じラベルのCI run 52587068181は2026-12-29T18:35Zにrunner `jinno-desktop` で成功。対象commit `4ffa21a` で `npm test` 193件合格、配信木 `_site/` の `PUBLICATION_ROOT=_site node --test test/publish-tree.test.js test/publication-guard.test.js` 4件合格。
+- **Unverified**: 公開版での確認は環境のポリシーへ `main` を追加するまで実施できない（設定変更は本repoのファイル変更では行えない）。`workflow_dispatch` での実行と Pages設定の `source.branch`（`master`）の影響は未確認。
