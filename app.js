@@ -924,6 +924,14 @@ document.addEventListener("click", (event) => {
     setTimeout(() => document.querySelector("[data-interest]")?.focus(), 0);
   }
 
+  // 結果CTA「更新を受け取る」(#newsletter) は既定のアンカー移動でフォーカスがBODYへ
+  // 落ちるため、遷移後に購読フォームのメール欄 (#email) へ移す — 関心選択から
+  // 登録入力までのTabを1回減らす (CTA→5択と同じ理由づけ、MS-001の購読導線に対応)。
+  const routeLink = event.target.closest("#result-link");
+  if (routeLink && routeLink.getAttribute("href") === "#newsletter") {
+    setTimeout(() => document.querySelector("#email")?.focus(), 0);
+  }
+
   const tracked = event.target.closest("[data-track]");
   if (tracked) {
     if (tracked.dataset.track === "diagnostic_started") diagnosticStarted = true;
