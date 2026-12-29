@@ -158,12 +158,12 @@ Result: 2026-12-29受入済み。ヘッダー・フッター両ブランドリ�
 
 ### Work WP-CBW-009
 
-Status: waiting
+Status: done
 
 Task: MS-004の次反復として、WP-CBW-007/008のResultが示した600px未満の残課題「ヘッダーナビの `#purpose`/`#vision` リンクが非表示になり、狭い画面のキーボード経路から外れる」を進める。候補を比較した結果、Purpose/Visionを直接表示すると既存の5択CTAと合わせて狭いヘッダーを圧迫するため、必要な二つのsection linkと既存CTAを一つのネイティブ開閉ナビにまとめる案を選んだ。待つ場合や受入済みのデスクトップ着地フォーカスを再確認する場合より、目的に沿うモバイル経路を直接増やせる。三つのリンクを一度に収める局所変更で、依存追加は不要。
 
 Acceptance: [MS-004の評価手順](../EVAL.md#ms-004-継続的な品質改善)に沿い、変更前後を同じ375×812 CSS px、同じローカル起動条件で比較する。変更後にキーボードで開閉ナビへ到達して開き、PurposeとVisionの両リンクをキーボードで起動したとき、対応するsectionへ可視フォーカス付きで着地することを観測する。個人情報なしの観測をEvidenceへ記録し、`node --test test/logic.test.js test/app-behavior.test.js` と公開ガードを含む `npm test` が合格すること。全条件を観測できない場合はwaitingのままとする。
 
-Evidence (WP-CBW-009): 2026-12-30、基準commit `d8ecf47452abf2b35876db165f63c3545c425850`、Headless Chromium 159.0.8154.58、ローカル `node server.js`、375×812 CSS px。変更前はヘッダーナビ `#purpose`/`#vision` がcomputed display `none` で、Tab順にも現れなかった。変更後は開閉ナビのsummaryが表示されTab順に現れ、文書幅360pxで横overflowはなかった。開いたdetails内のPurposeリンクからTab・Enterを送り、`#purpose`への移動と可視focusを観測した。開閉summaryのEnter/Spaceによる起動、およびVisionの同条件ブラウザー往復は今回のブラウザー入力経路では観測できていないため、Acceptanceは未完了。生観測と制約: run-local `output/20261229-145728-168501/proof.json`。`node --test test/app-behavior.test.js` は26件合格、`npm test` は193件合格（公開ガード含む）。外部送信・本番API操作なし。
+Evidence (WP-CBW-009): 2026-12-29、変更前 `d8ecf47452abf2b35876db165f63c3545c425850` と変更後 `cddadbfee6d76f3b17fbbc2461ec9a234ae8d8f3` をGoogle Chrome 159.0.8154.112、新規Playwright browser context、同じローカル `node server.js` 条件、375×812 CSS pxで比較した。変更前はネイティブ開閉ナビがなく、ヘッダーナビ `#purpose`/`#vision` はcomputed display `none`。変更後はTab×3でsummaryへ到達し、キーボードEnterおよびSpaceの各操作でdetailsが開いた。Enterで開いた状態からTab×1のPurposeリンクをEnterで起動すると `#purpose` section、Tab×2のVisionリンクをEnterで起動すると `#vision` sectionへ着地し、両方で`:focus-visible`が真だった。全観測で実幅375×812、document scrollWidth 375px、横overflowなし。関連Node試験 `node --test test/logic.test.js test/app-behavior.test.js` は48件合格、公開ガードを含む `npm test` は193件合格。観測値はrun-local `output/20261229-152541-581036/proof.json` に保存し、JSONとして再読込できることを確認した。外部送信や本番API操作は行っていない。
 
-Result: 実装と自動試験は完了。ブラウザー観測がAcceptance全条件を満たさないためwaiting。次の確認は同条件で開閉summaryをEnterまたはSpaceで操作し、Purpose/Vision両方の着地フォーカスを記録すること。
+Result: 2026-12-29受入済み。600px未満の表示でPurpose/Visionへキーボード到達するネイティブ開閉ナビをブラウザー観測と指定試験で確認した。追加の読者成果は測定していない。
