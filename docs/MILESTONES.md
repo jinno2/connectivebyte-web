@@ -10,6 +10,7 @@
 | PLAN-CBW-MS-002 | [MS-002 内容と導線の整合](../ORDER.md#plan-cbw-ms-002) | WP-CBW-002 |
 | PLAN-CBW-MS-003 | [MS-003 同意を尊重した改善](../ORDER.md#plan-cbw-ms-003) | WP-CBW-003 |
 | PLAN-CBW-MS-004 | [MS-004 継続的な品質改善](../ORDER.md#plan-cbw-ms-004) | WP-CBW-004 |
+| PLAN-CBW-MS-005 | [MS-005 最新受入版の公開確認](../ORDER.md#plan-cbw-ms-005) | WP-CBW-010 |
 
 許可済み事業参照IDは指定されていないため、各段階は既存のリポ目的に接続し、事業IDや事業定義を推測しない。後続段階の具体的な実行Workは依存が満たされた時点で追加する。
 
@@ -167,3 +168,24 @@ Acceptance: [MS-004の評価手順](../EVAL.md#ms-004-継続的な品質改善)�
 Evidence (WP-CBW-009): 2026-12-29、変更前 `d8ecf47452abf2b35876db165f63c3545c425850` と変更後 `cddadbfee6d76f3b17fbbc2461ec9a234ae8d8f3` をGoogle Chrome 159.0.8154.112、新規Playwright browser context、同じローカル `node server.js` 条件、375×812 CSS pxで比較した。変更前はネイティブ開閉ナビがなく、ヘッダーナビ `#purpose`/`#vision` はcomputed display `none`。変更後はTab×3でsummaryへ到達し、キーボードEnterおよびSpaceの各操作でdetailsが開いた。Enterで開いた状態からTab×1のPurposeリンクをEnterで起動すると `#purpose` section、Tab×2のVisionリンクをEnterで起動すると `#vision` sectionへ着地し、両方で`:focus-visible`が真だった。全観測で実幅375×812、document scrollWidth 375px、横overflowなし。関連Node試験 `node --test test/logic.test.js test/app-behavior.test.js` は48件合格、公開ガードを含む `npm test` は193件合格。観測値はrun-local `output/20261229-152541-581036/proof.json` に保存し、JSONとして再読込できることを確認した。外部送信や本番API操作は行っていない。
 
 Result: 2026-12-29受入済み。600px未満の表示でPurpose/Visionへキーボード到達するネイティブ開閉ナビをブラウザー観測と指定試験で確認した。追加の読者成果は測定していない。
+
+## MS-005: 最新受入版の公開確認
+
+Plan ID: PLAN-CBW-MS-005
+
+Outcome: 最新の受入済みサイト版が公開され、公開画面と主要な導線が対象版どおり使える。
+Acceptance: 既存Deploy Pages workflowが対象main commitで成功したことを記録する。公開URL・確認日時・対象commitを示し、公開ページがWP-CBW-009のモバイルナビを含むことを照合する。375 CSS pxでキーボードからナビを開き、PurposeとVisionへの移動・可視フォーカス、横overflowがないことを確認する。公開対象のリンクを照合し、`npm test` とworkflowの配信物検査が対象commitで合格していることを記録する。観測が揃うまでは受入にしない。
+Status: waiting
+Dependency: Deploy Pages workflowを実行できる既存runnerが利用可能になること。2026-12-29時点で `origin/main` は `2100c8f9bb510a32ee05824e8eb82dfcf4044ff8`（WP-CBW-009の実装commit `cddadbfee6d76f3b17fbbc2461ec9a234ae8d8f3` を含む）。[公開サイト](https://lab.connectivebyte.com/)はHTTP 200だが `Last-Modified` が2026-12-05で、[最新deploy試行](https://github.com/jinno2/connectivebyte-web/actions/runs/52550905154)はrunner開始前に失敗した。
+
+Plan Ref: PLAN-CBW-MS-005
+
+### Work WP-CBW-010
+
+Status: waiting
+
+Task: 現行mainを既存Deploy Pages workflowで公開し、WP-CBW-009で受入済みのネイティブ開閉ナビを `https://lab.connectivebyte.com/` で確認する。公開URL・対象commit・日時・HTTP応答と版の照合、375 CSS pxでのキーボード開閉とPurpose/Visionへの `#purpose` / `#vision` 着地・可視フォーカス、横overflowなし、公開対象リンクの確認を記録する。登録/解除/配信などの本番操作は行わない。
+
+Acceptance: workflow実行が対象commitで成功し、公開版がそのcommitに含まれる受入済みモバイルナビを配信することを確認する。ブラウザーと表示幅、キーボード操作、`#purpose` / `#vision` の着地、フォーカス表示、横overflow、公開対象リンクを個人情報なしで記録し、`npm test` と配信物検査の結果を対象commitに結び付ける。依存中はwaitingを維持し、ローカル受入を公開受入として扱わない。
+
+Result: 未実施。依存が解消したら既存workflowの`workflow_dispatch`で現行mainを対象に再開する。
