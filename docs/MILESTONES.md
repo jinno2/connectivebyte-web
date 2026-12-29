@@ -97,16 +97,17 @@ Plan ID: PLAN-CBW-MS-004
 
 Outcome: 一度に一つの改善仮説を、同じ操作条件の前後記録で評価し、次の判断に使える。
 Acceptance: 変更前後の操作条件・観察結果・制約を記録し、関連する `node --test test/logic.test.js test/app-behavior.test.js` が合格する。読者成果や効率向上は独立した証拠なしに主張しない。
-Evidence: pending
-Status: planned
-Dependency: MS-001〜MS-003 の受入証拠 — いずれも2026-12-29 受入済み。WP-CBW-004 は実行可能。
+Evidence: 2026-12-29、変更前 `fbe0c29d2bf86df5d1c7de12f52ad46c224a3d40`、変更後 `c8be185084577c288c873d34fefbef5bae2c7cce`。Playwrightの新規ブラウザーコンテキスト、Chromium 159.0.8154.58、375×812 CSS pxで、ページ先頭からTabで各CTAへ移動しEnterを押した。変更前はヘッダーCTA（3 Tab）・ヒーローCTA（4 Tab）とも、Enter後のフォーカスはBODYで可視フォーカス表示なし、hashは `#diagnostic`。続くTab 1回で最初の選択肢Eへ移り、2px solidのフォーカス枠が見えた。変更後は両CTAともEnter直後に同じ選択肢Eへ移り、`:focus-visible` と2px solid枠が確認でき、追加Tabは0回。判定: 仮説どおり両CTAで選択肢到達までのTabを1回減らした。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（44件合格）、`npm test` は終了コード0（189件合格）。変更前アプリは記録したcommitの `app.js` をローカル配信して比較。外部送信・本番API操作なし。読者成果は測定していない。
+Status: accepted
+Dependency: MS-001〜MS-003 の受入証拠 — いずれも2026-12-29受入済み。WP-CBW-004とMS-004も2026-12-29受入済み。
 
 Plan Ref: PLAN-CBW-MS-004
 
 ### Work WP-CBW-004
 
-Status: ready
+Status: done
 
-Task: 対象操作を LP のキーボード導線（主要CTA起動 → 関心5択 → 結果欄 `#route-result`）の一角「CTA起動から関心選択への到達」とし、[MS-004 の評価手順](../EVAL.md#ms-004-継続的な品質改善)に沿って改善仮説を評価前に定める。仮説: ヘッダーCTA「5択を始める」とヒーローCTA「関心から始める」（いずれも `href="#diagnostic"` のアンカー）は現在フォーカスを移動せず、[MS-001 Evidence](#ms-001-基本体験の安定) のとおり新規セッションではTab×8・CTA起動後も選択肢の前のボタンをTabで通過する。CTA起動時にキーボードフォーカスを5択の最初の選択肢（`button[data-interest]` の先頭）へ移すことで、CTAから関心選択までのTab回数を減らし、選択肢の通り過ぎ誤操作を防げる。期待値は MS-001 の受入条件（キーボードによる関心選択から購読フォームへの到達）に結びつける。手順: 変更前の対象commitで 375 CSS px・新規セッションのキーボード操作により CTA起動 → 選択肢到達までのTab回数・到達先・フォーカス表示を記録し、`app.js` にCTA起動時のフォーカス移動の最小変更を加え、`test/app-behavior.test.js` にCTA起動時のフォーカス移動の試験を追加した上で、同一条件（同幅・新規セッション・同一操作）で変更後を記録する。製品文言・計測・同意仕様は変更しない。
+Task: LP のキーボード導線の一角「CTA起動から関心5択への到達」を、[MS-004 の評価手順](../EVAL.md#ms-004-継続的な品質改善)に沿って同条件で比較した。変更前の両CTAはEnter後にBODYへフォーカスが移り、最初の関心選択肢へTabを1回要した。`app.js` で既定の `#diagnostic` アンカー移動後に最初の `button[data-interest]` へフォーカスする変更を加え、`test/app-behavior.test.js` に両CTAの試験を追加した。製品文言・計測・同意仕様は変更していない。
 
-Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・Tab回数・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence](#ms-004-継続的な品質改善) に記録する。`node --test test/logic.test.js test/app-behavior.test.js` が終了コード0で合格すること。事前に定めた期待値を比較記録と試験が満たせば合格、満たさなければ仮説か実装を見直す。比較条件・基準・片方の観測が欠けた項目は未確認とし、合格扱いにしない。読者成果や効率向上は独立した観測なしに主張しない。
+Acceptance: 変更前後の対象commit・確認日・ブラウザー・表示幅・同一の操作条件・Tab回数・到達先・フォーカス表示・制約を個人情報なしで [MS-004 Evidence](#ms-004-継続的な品質改善) に記録した。`node --test test/logic.test.js test/app-behavior.test.js` は終了コード0（44件合格）。期待したフォーカス移動を両CTAで比較記録と試験が満たしたため受入。読者成果や効率向上は独立した観測なしに主張しない。
+Result: 2026-12-29受入済み。変更後の操作でCTA起動から最初の関心選択肢までのTabを1回削減。公開ガードを含む `npm test` は189件合格。
