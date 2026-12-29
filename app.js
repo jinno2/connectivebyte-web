@@ -919,6 +919,11 @@ document.addEventListener("click", (event) => {
   const interestButton = event.target.closest("[data-interest]");
   if (interestButton) selectInterest(interestButton.dataset.interest);
 
+  const diagnosticCta = event.target.closest('[data-cta-id="header_diagnostic"], [data-cta-id="hero_start"]');
+  if (diagnosticCta) {
+    setTimeout(() => document.querySelector("[data-interest]")?.focus(), 0);
+  }
+
   const tracked = event.target.closest("[data-track]");
   if (tracked) {
     if (tracked.dataset.track === "diagnostic_started") diagnosticStarted = true;

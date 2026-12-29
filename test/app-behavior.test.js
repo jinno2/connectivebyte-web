@@ -767,3 +767,30 @@ test("比較アンカー以外のクリックでは比較workflowを開かない
   assert.equal(workflow.hidden, true, "比較アンカー以外ではworkflowは閉じたまま");
   assert.equal(viewedCount(), 0, "比較テンプレートの計測も発生しない");
 });
+
+test("CTA起動時に最初の関心選択肢へキーボードフォーカスを移す", async () => {
+  for (const ctaId of ["header_diagnostic", "hero_start"]) {
+    let focusCount = 0;
+    const firstChoice = { focus() { focusCount += 1; } };
+    const { documentListeners } = setup({ elements: { "[data-interest]": firstChoice } });
+    await loadApp(`diagnostic-cta-focus-${ctaId}`);
+    const cta = {
+      dataset: {
+        ctaId,
+        track: ctaId === "hero_start" ? "diagnostic_started" : "outbound_cta_clicked"
+      },
+      closest() { return null; }
+    };
+    const target = {
+      closest(selector) {
+        if (selector === '[data-cta-id="header_diagnostic"], [data-cta-id="hero_start"]') return cta;
+        if (selector === "[data-track]") return cta;
+        return null;
+      }
+    };
+
+    documentListeners.get("click")({ target });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(focusCount, 1, `${ctaId} activates the first interest choice`);
+  }
+});
