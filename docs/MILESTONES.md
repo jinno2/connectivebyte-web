@@ -37,15 +37,21 @@ Plan ID: PLAN-CBW-MS-002
 
 Outcome: 公開内容が読者に約束することと次の行動が一致し、内部リンクと提供範囲を誤解させない。
 Acceptance: 公開対象の各ページと導線の確認記録を残し、`node --test test/site-files.test.js` が合格する。
-Evidence: pending
-Status: planned
+Evidence: 2026-12-29、対象commit `77ff583ce3ce85132e6a05336ab2a34bddccc67a`。確認方法: [deploy workflow](../.github/workflows/deploy_pages.yml) の `Prepare publish tree` と同一手順で配信木 `_site/`（トップページ資産 + `content/`）を構築し、配信木の実物を照合対象とした。`PUBLICATION_ROOT=_site node --test test/publish-tree.test.js test/publication-guard.test.js` は4件合格（JS依存閉包・公開ガード含む）。記録（個人情報なし）:
+1. LP `_site/index.html`: title/og:title「ConnectiveByte | つながりから、次の可能性へ」、og:description「関心を自己選択し、次の一歩を見つけるConnectiveByte診断LP。」。`logic.js` ROUTES の飛び先 (`comparison`/`frontier` 等) は LP 実DOMに存在し（site-files 試験「診断5択の飛び先」で機械検査）、関心選択 → 結果欄 →「更新を受け取る」→ `#newsletter` の導線は [MS-001 Evidence](#ms-001-基本体験の安定) のキーボード操作記録と一致。提供約束（自己選択の診断LP）と矛盾なし。
+2. 内部リンク5本（相対 href）: ①`content/02-entry-read/`（「関連記事を読む」）→ 着地title「上がってくる床は、乗れば足場になる」・description と本文（床の上昇・床を足場にする論述）一致。②`content/17-org-pdf/`（「原稿ページを開く」）→ 原稿ページ（記入式診断様式の原稿 + PDF + 実施支援申込）で LP カードの案内文と一致。③〜⑤`content/18-blog/` 3記事（「検証レポートを読む」）→ 各 h1・description が実測日付・計測値つき検証レポートで案内と一致（quetab / OzBrain / サブスク利用枠）。
+3. sitemap 掲載の index許可ページ（LP・上記3記事・`content/20-patent-judgment-challenge/`）: いずれも `index,follow`。特許判定チャレンジは `#rubric`（採点ルーブリック全公開: 満点100・6カテゴリ配点・機械照合方法）と `#limits`（限界の明示: n=1・約61点ベースライン・意味上の支持は判定しない・発見可能性）を本文に備え、「参加費無料・採点基準は全公開・正解は非公開・スコアは本人へメール返送」の約束と提供物が一致。実際の採点返送は本番側の所管証拠対象であり本受入では判定しない。
+4. noindex の承認資産配信ページ（`metadata.json` を持つ6頁: `01-canonical`・`01-tracker-page`・`02-entry-read`・`02-history`・`15-diagnostic-lp`・`17-org-pdf`）: すべて `noindex` で、sitemap.xml の掲載5 URL にこれらは含まれず、noindex 運用と一致（site-files 試験「sitemap.xml はインデックス許可ページのみを掲載する」も機械検査）。
+5. 提供範囲 `content/17-org-pdf/organization-guide.pdf`: pdfinfo で Pages=2・A4 (594.96×841.92 pts) であり「A4・2ページ」の案内と一致。pdftotext の本文は部門別・AI活用診断の記入式様式で、LP カード・原稿ページの案内文と同一内容。LP の `PDFをダウンロード` ボタン (`data-action="download-org"`) は app.js で `content/17-org-pdf/organization-guide.pdf` に配線（site-files 試験「17-org-pdf 完成PDF artifact」で機械検査）。LP・原稿ページとも価格・課金を案内しておらず無料提供と矛盾なし。`metadata.json` は承認済み (`publish_mode: manual_confirm`・approval_id記載)。
+`node --test test/site-files.test.js` は終了コード0（26件合格）。`npm test` 全体も188件合格。判定: 合格（[評価手順](../EVAL.md#ms-002-内容と導線の整合)）。
+Status: accepted
 Dependency: MS-001 の基本体験確認 — 2026-12-29 受入済み（作業範囲は Work WP-CBW-002 として定義済み）。
 
 Plan Ref: PLAN-CBW-MS-002
 
 ### Work WP-CBW-002
 
-Status: ready
+Status: done
 
 Task: 公開対象を配信物（[deploy workflow](../.github/workflows/deploy_pages.yml) の `Prepare publish tree` が作る `_site/` = トップページ資産 + `content/`）を基準に、[MS-002 の評価手順](../EVAL.md#ms-002-内容と導線の整合)に沿い、次の各ページの案内文・着地先・提供範囲を一つずつ照合して記録する。製品コードは変更しない。
 
@@ -56,6 +62,7 @@ Task: 公開対象を配信物（[deploy workflow](../.github/workflows/deploy_p
 5. 提供範囲: `content/17-org-pdf/` から配信する `organization-guide.pdf`（無料提供の案内と配信物の一致、[公開規約](../AGENTS.md)に照らした公開確認）。
 
 Acceptance: 対象commit・確認方法・確認した各ページの案内文・着地先・約束と根拠を個人情報なしで記録し、`node --test test/site-files.test.js` が終了コード0で合格すること。リンク切れや説明の不一致は不合格として差分と再確認結果を記録し、提供範囲を裏付けられない項目は未確認として残す（[評価](../EVAL.md#ms-002-内容と導線の整合)の判定区分に従う）。
+Result: 2026-12-29 実施・合格。照合記録は [MS-002 Evidence](#ms-002-内容と導線の整合) 参照。
 
 ## MS-003: 同意を尊重した改善
 
