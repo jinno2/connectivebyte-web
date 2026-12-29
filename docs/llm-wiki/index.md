@@ -5,5 +5,5 @@
 
 ## Verified Knowledge
 
-- 長期目標は[GOAL_LONG_TERM.md](../GOAL_LONG_TERM.md)、短期の順序は[ORDER.md](../../ORDER.md)、実行状態とAcceptanceは[マイルストーン](../MILESTONES.md)が正本。投入時commitでは MS-001 が in_progress、WP-CBW-001 が ready、ブラウザー受入のEvidenceは pending。
+- 長期目標は[GOAL_LONG_TERM.md](../GOAL_LONG_TERM.md)、短期の順序は[ORDER.md](../../ORDER.md)、実行状態とAcceptanceは[マイルストーン](../MILESTONES.md)が正本。現行記録では MS-001〜MS-004 と追加反復 WP-CBW-009 までローカル受入済み（状態の正本: [GOAL.md](../GOAL.md)、詳細とEvidence: [MILESTONES.md](../MILESTONES.md)）。実際の購読・解除・配信と読者成果は所管の証拠がない限り未確認。
 - 成果物: 自分の関心から記事・診断・ニュースレターへ進む ConnectiveByte 公開サイト（依存パッケージなし・公開ガードテスト付き・職業/年収/能力/性格の推定をしないプライバシー仕様）。（出典: README.md）
