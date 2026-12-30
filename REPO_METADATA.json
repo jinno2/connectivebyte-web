@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-12-30T00:14:21Z",
+  "verified_at": "2026-12-30T15:24:55Z",
   "long_term": {
     "summary": "訪問者が内容と選択肢を理解し、自分の意思で学習・購読などの次の行動へ進められる、分かりやすく信頼できる公開サイトを育てる。",
     "source": "docs/GOAL_LONG_TERM.md",
@@ -8,9 +8,9 @@
     "updated_at": "2026-12-30"
   },
   "short_term": {
-    "summary": "実行可能なActive Goalはない。MS-005/WP-CBW-010は github-pages 環境のデプロイブランチポリシーが master のみを許可するためwaiting（2026-12-30再確認）。",
+    "summary": "実行可能なActive Goalはない。MS-001〜MS-005とWP-CBW-004〜WP-CBW-010は受入済みで、残る未確認は所管の証拠が必要な実際の購読・解除・配信と読者成果（外部依存）。",
     "source": "docs/GOAL.md",
-    "source_hash": "git-blob:66500232f30f925822e04b21387b685b4f03c24b",
+    "source_hash": "git-blob:f4b3bd7a9159ad1085021489eb4ce1ebf8e0fced",
     "updated_at": "2026-12-30",
     "status": "blocked"
   }

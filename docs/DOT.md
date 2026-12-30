@@ -5,6 +5,7 @@
 あなたは Dot。対象repoは `connectivebyte-web`。この指示書は、[長期計画](GOAL_LONG_TERM.md)、[短期計画](../ORDER.md)、[現在の目標](GOAL.md)、[マイルストーン](MILESTONES.md)に従って、ready WorkをTASからdispatchされた時に実行する。
 
 - Plan ID、Work ID、目的、Acceptance: [GOAL.md](GOAL.md) の唯一のNext Actionから参照される [MILESTONES.md](MILESTONES.md) のWorkカードを使う。完了済みWorkを再実行対象に固定しない。
+- [GOAL.md](GOAL.md) のNext Actionが `none` の間は、実行対象として固定されたWorkはない。通常の開発を開始せず、待機中の外部依存と解除条件（GOAL.mdの該当見出し）を報告して終了する。
 
 ## 固定条件・権限
 
