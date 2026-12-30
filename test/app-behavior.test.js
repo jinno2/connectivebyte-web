@@ -843,6 +843,35 @@ test("結果CTA起動時に遷移先セクションへフォーカスを移す",
   }
 });
 
+test("モバイルナビのリンク起動後にナビを閉じる", async () => {
+  for (const { href, expectedFocus } of [
+    { href: "#purpose", expectedFocus: 1 },
+    { href: "#vision", expectedFocus: 1 },
+    { href: "#diagnostic", expectedFocus: 0 }
+  ]) {
+    let focusCount = 0;
+    const section = { focus() { focusCount += 1; } };
+    const details = { open: true };
+    const navLink = { getAttribute(name) { return name === "href" ? href : null; } };
+    const isNavCta = href === "#diagnostic";
+    const { documentListeners } = setup({ elements: { [href]: section } });
+    await loadApp(`mobile-nav-close-${href.slice(1)}`);
+    const target = {
+      closest(selector) {
+        if (selector === '.site-header nav a[href^="#"]') return navLink;
+        if (selector === ".mobile-nav") return details;
+        if (selector === '[data-cta-id="header_diagnostic"], [data-cta-id="hero_start"]') return isNavCta ? navLink : null;
+        return null;
+      }
+    };
+
+    documentListeners.get("click")({ target });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(details.open, false, `mobile nav closes after href=${href}`);
+    assert.equal(focusCount, expectedFocus, `href=${href} preserves destination focus behavior`);
+  }
+});
+
 test("ヘッダーナビのアンカー起動時に着地セクションへフォーカスを移す", async () => {
   // 通常ナビとモバイルdetailsのリンクは同じアンカー処理で着地セクションへ移る。
   // ナビCTA (#diagnostic) は最初の関心選択肢へのフォーカスを優先するため対象外。
