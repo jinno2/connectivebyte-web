@@ -951,6 +951,10 @@ document.addEventListener("click", (event) => {
     }
   }
 
+  // モバイルの開閉ナビからリンクを選んだら閉じ、移動先の画面を見やすくする。
+  const mobileNav = event.target.closest(".mobile-nav");
+  if (navAnchor && mobileNav) mobileNav.open = false;
+
   // ブランドリンク (#top) も結果CTA・ヘッダーナビと同様、既定のアンカー移動では
   // 着地heroセクションが非フォーカス可能なためフォーカスがBODYへ落ちる。遷移後に
   // 着地セクション (tabindex="-1"]) へ移す (WP-CBW-006/007と同じ理由づけ)。
