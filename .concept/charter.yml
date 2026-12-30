@@ -67,8 +67,7 @@ milestones:
       - type: "workflow"
         target: ".github/workflows/deploy_pages.yml"
     priority: "P0"
-    status: "waiting"
-    dependency: "既存Deploy Pages workflowの実行が可能になること"
+    status: "accepted"
 
 work_policy:
   default_mode: "commit"
