@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-12-22T21:46:29Z",
+  "verified_at": "2026-12-30T00:14:21Z",
   "long_term": {
     "summary": "訪問者が内容と選択肢を理解し、自分の意思で学習・購読などの次の行動へ進められる、分かりやすく信頼できる公開サイトを育てる。",
     "source": "docs/GOAL_LONG_TERM.md",
-    "source_hash": "git-blob:5ac779635e4cde9d37d9be88822c00cdb215f7a6",
-    "updated_at": "2026-12-23"
+    "source_hash": "git-blob:88b74201110901673e138abe08a401c8a62b5329",
+    "updated_at": "2026-12-30"
   },
   "short_term": {
-    "summary": "MS-001のWP-CBW-001がready。狭い画面でのキーボード操作、通信失敗表示、指定試験の受入証拠は未確認。",
-    "source": "ORDER.md",
-    "source_hash": "git-blob:e54bc468e4bdd2dedd5c49434b3cc863559d10f3",
-    "updated_at": "2026-12-23",
-    "status": "in_progress"
+    "summary": "実行可能なActive Goalはない。MS-005/WP-CBW-010は github-pages 環境のデプロイブランチポリシーが master のみを許可するためwaiting（2026-12-30再確認）。",
+    "source": "docs/GOAL.md",
+    "source_hash": "git-blob:66500232f30f925822e04b21387b685b4f03c24b",
+    "updated_at": "2026-12-30",
+    "status": "blocked"
   }
 }
