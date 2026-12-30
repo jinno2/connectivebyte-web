@@ -57,3 +57,9 @@ MS-005/WP-CBW-010の待機原因として記録していた「Deploy Pages runne
 
 - **Verification**: run 52550905154のjob（labels `self-hosted, linux, x64`、`runner_id` 0、stepsなし）のannotationは `Branch "main" is not allowed to deploy to github-pages due to environment protection rules.`。環境の `deployment_branch_policy` は `master` のみ、既定分支は `main`。同じラベルのCI run 52587068181は2026-12-29T18:35Zにrunner `jinno-desktop` で成功。対象commit `4ffa21a` で `npm test` 193件合格、配信木 `_site/` の `PUBLICATION_ROOT=_site node --test test/publish-tree.test.js test/publication-guard.test.js` 4件合格。
 - **Unverified**: 公開版での確認は環境のポリシーへ `main` を追加するまで実施できない（設定変更は本repoのファイル変更では行えない）。`workflow_dispatch` での実行と Pages設定の `source.branch`（`master`）の影響は未確認。
+
+## 2026-12-30 — MS-005/WP-CBW-010の公開確認を受入
+
+`github-pages` 環境のdeployment branch policyに `main` を追加（既存 `master` は維持）し、Deploy Pages workflow run 52748538569を対象commit `f77f5d21590fe400726ccf06f8921f596164f958` で実行した。runと全ての検査が成功し、公開URLの配信版一致、375 CSS pxのキーボード操作、同一originリンクを確認した。MS-005とWP-CBW-010を受入済みに更新した。
+
+- **Verification**: `npm test` 194件、publish-tree dependency closure 1件、publication guard 3件がすべてpass。Chromium 159.0.8154.58で `https://lab.connectivebyte.com/` はHTTP 200、配信HTML SHA-256は対象commitの `index.html` と一致。Purpose/Visionの両リンクで対象sectionの `:focus-visible` がtrue、横overflowなし。同一originの6パスはすべてHTTP 200。詳細readbackは [MS-005 Evidence](../MILESTONES.md#ms-005-最新受入版の公開確認) とrun-local proofに記録。
