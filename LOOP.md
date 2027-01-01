@@ -1,9 +1,10 @@
 # LOOP.md — connectivebyte-web 自律改善ループ（bounded task）
 
-<!-- loop-md:spec v5 -->
+<!-- loop-md:spec v6 -->
 
 > Contractsの共通受入条件・権限routeと明示タスクの個別受入条件が優先する。このLOOPは汎用巡回の実行手順を定め、明示依頼・dispatchを候補順位や時間目安で途中終了しない。汎用巡回は1 run = 1 完結改善。
-> この雛形はシステムが生成・管理している（上の `loop-md:spec v5` 行が管理印）。印付きのファイルは仕様更新時に自動で新版へ差し替わる。手動管理に切り替える（候補キューの追加・禁止事項の強化などの精緻化を保護する）には、**印の行を削除する** — 以後、自動更新は一切行われない。
+> 選定・評価・障害復旧にはContractsの autonomous-development-north-star を適用する。人に判断を戻さず、権限外の操作だけを切り離して許可済みの経路を進める。
+> この雛形はシステムが生成・管理している（上の `loop-md:spec v6` 行が管理印）。印付きのファイルは仕様更新時に自動で新版へ差し替わる。手動管理に切り替える（候補キューの追加・禁止事項の強化などの精緻化を保護する）には、**印の行を削除する** — 以後、自動更新は一切行われない。
 
 ## 実行単位
 
@@ -28,7 +29,7 @@ TAS inbox に `kind=doc_bloat` の項目が無く、本リポに `.scope/complia
 
 - **検査**: `~/contracts/harness/tools/registry_compliance_check.py --scope --target . --format json`（contracts checkout は読み込みのみ。ツールや checkout が無い環境・exit 1 は内部エラー — 原因を残課題に書いて中断レポート）。
 - **修正**: exit 3 は報告の fix_instruction に従い、**scope 宣言内のファイルだけ**を修正する。scope 外の既存ファイルは遡及整備しない。明示依頼・dispatchの受入条件に含まれる修正は時間目安で打ち切らない。汎用巡回では着手前に完結可能な範囲を選ぶ。
-- **確認**: 修正後、同じ検査で exit 0 を確認してから通常の手順で検証・commit する。緑化のための scope からの当該ファイル削除は禁止（scope 縮小は owner 判断）。
+- **確認**: 修正後、同じ検査で exit 0 を確認してから通常の手順で検証・commit する。緑化のための scope からの当該ファイル削除は禁止。修正できない場合も scope を維持し、原因と自動再開条件を残す。
 - **PASS時**: 変更を作らず終える。`.scope/compliance.yaml` への 1 件の拡大追記は次の run の候補にできる（拡大も「宣言したら直す」のコミット）。
 - **境界**: 他リポの LOOP・scope 宣言は触らない。
 
@@ -38,7 +39,7 @@ TAS inbox に `kind=doc_bloat` の項目がある run は、その文書整理�
 
 - **対象**: md 文書の統治ゾーン（root・docs/）における語彙外の文書。当該リポの `spec.docTaxonomy` 登録（contracts registry・exemptGlobs / confirmedKeeps）と凍結参照の非保護規則に従い、**現在形へ整理**する。
 - **統合**: 逐語正本は git 履歴。廃棄する文書は llm-wiki（`docs/llm-wiki/log.md`）へ日付・検証つきエントリで統合し、復元コマンド（`git show <commit>:<path>`）を残す。
-- **境界**: プログラム（コード・テスト・ツール）が参照する md は触らない。未完了・人間判断待ちの項目は残す（fail-closed）。
+- **境界**: プログラム（コード・テスト・ツール）が参照する md は触らない。未完了・判断未確定の項目は残す（fail-closed）。
 - **検証**: 整理後に違反候補の再照合を行い、残件を完了報告に記す。
 
 ## 実行時間の扱い
